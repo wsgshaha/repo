@@ -1,11 +1,11 @@
 Origin: wsgshaha 的源
 Label: wsgshaha 的源
 Suite: stable
-Version: 202612030933
+Version: 202612030945
 Codename: ios
 Architectures: iphoneos-arm64
 Description: Penicillin / HomeBarCustom 等自用插件
-Date: Thu, 03 Dec 2026 01:33:13 GMT
+Date: Thu, 03 Dec 2026 01:45:13 GMT
 MD5Sum:
  1a2260fa0b8e394bd53184e54965e485             1146 Packages
  dd20c44cc26c14f07c6caa869a361cde              712 Packages.gz
