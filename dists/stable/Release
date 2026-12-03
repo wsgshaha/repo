@@ -1,0 +1,21 @@
+Origin: wsgshaha 的源
+Label: wsgshaha 的源
+Suite: stable
+Version: 202612031013
+Codename: ios
+Architectures: iphoneos-arm64
+Components: main
+Description: Penicillin / HomeBarCustom 等自用插件
+Date: Thu, 03 Dec 2026 02:13:53 GMT
+MD5Sum:
+ 1a2260fa0b8e394bd53184e54965e485             1146 main/binary-iphoneos-arm64/Packages
+ dd20c44cc26c14f07c6caa869a361cde              712 main/binary-iphoneos-arm64/Packages.gz
+ 21d27c65852dbc55591c2c431741a40d              791 main/binary-iphoneos-arm64/Packages.bz2
+SHA1:
+ f6293ab9e139b099ef25d07f469ecb22691160f2             1146 main/binary-iphoneos-arm64/Packages
+ bb5f3b0888e611ead422b3dbd751fff535745b4e              712 main/binary-iphoneos-arm64/Packages.gz
+ e47d7d1fdc836bb184a678a98402f5cba87a3bc5              791 main/binary-iphoneos-arm64/Packages.bz2
+SHA256:
+ 26b4be2ff48386b60a2b3134f04221ce7945e52e94e75d02539885d673f28abf             1146 main/binary-iphoneos-arm64/Packages
+ 4dbe18804b723c480023d31765ed42e2f2428aa47db211f6132c168478c1fdb0              712 main/binary-iphoneos-arm64/Packages.gz
+ d2b5104ac3676e57f65120b52c392c236443348219531b21d298db1ad6b55406              791 main/binary-iphoneos-arm64/Packages.bz2

@@ -246,26 +246,64 @@ def main():
     # Release
     archs = sorted({a for f in entries
                     for a in f.get("Architecture", "").split() if a})
+    arch_str = " ".join(archs) or "iphoneos-arm64"
+    date = formatdate(usegmt=True)
+    version = time.strftime("%Y%m%d%H%M")
+
+    def checksum_block(names, prefix=""):
+        block = []
+        for algo in ("MD5Sum", "SHA1", "SHA256"):
+            block.append(f"{algo}:")
+            for name in names:
+                h = hashlib.new(algo.lower().replace("sum", ""))
+                h.update(out[name])
+                block.append(f" {h.hexdigest()} {len(out[name]):>16} {prefix}{name}")
+        return block
+
+    # 根 Release：刻意不写 Suite / Codename。
+    # Sileo 基于 libapt，若 Release 带 Suite 却没有 Components，会拼成
+    # `deb <url> stable` 去找 dists/stable/Packages（404），导致源显示为空。
+    # 留空则走 flat repo（`deb <url> ./`），直接请求根目录 Packages。
     lines = [
         f"Origin: {cfg.get('label', 'My Repo')}",
         f"Label: {cfg.get('label', 'My Repo')}",
-        f"Suite: {cfg.get('suite', 'stable')}",
-        f"Version: {time.strftime('%Y%m%d%H%M')}",
-        f"Codename: {cfg.get('codename', 'ios')}",
-        f"Architectures: {' '.join(archs) or 'iphoneos-arm64'}",
+        f"Version: {version}",
+        f"Architectures: {arch_str}",
         f"Description: {cfg.get('description', '')}",
-        f"Date: {formatdate(usegmt=True)}",
+        f"Date: {date}",
     ]
-    for algo, key in (("MD5Sum", "MD5sum"), ("SHA1", "SHA1"), ("SHA256", "SHA256")):
-        lines.append(f"{algo}:")
-        for name in ("Packages", "Packages.gz", "Packages.bz2"):
-            h = hashlib.new(algo.lower().replace("sum", ""))
-            h.update(out[name])
-            lines.append(f" {h.hexdigest()} {len(out[name]):>16} {name}")
+    lines += checksum_block(("Packages", "Packages.gz", "Packages.bz2"))
     with open(os.path.join(ROOT, "Release"), "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(lines) + "\n")
 
+    # 兜底：同时生成标准 dists 布局，供走 dists 的客户端使用
+    suite = cfg.get("suite", "stable")
+    comp = "main"
+    bindir = os.path.join(ROOT, "dists", suite, comp, f"binary-{archs[0] if archs else 'iphoneos-arm64'}")
+    os.makedirs(bindir, exist_ok=True)
+    for name, content in out.items():
+        with open(os.path.join(bindir, name), "wb") as f:
+            f.write(content)
+
+    dlines = [
+        f"Origin: {cfg.get('label', 'My Repo')}",
+        f"Label: {cfg.get('label', 'My Repo')}",
+        f"Suite: {suite}",
+        f"Version: {version}",
+        f"Codename: {cfg.get('codename', 'ios')}",
+        f"Architectures: {arch_str}",
+        f"Components: {comp}",
+        f"Description: {cfg.get('description', '')}",
+        f"Date: {date}",
+    ]
+    dlines += checksum_block(("Packages", "Packages.gz", "Packages.bz2"),
+                             prefix=f"{comp}/binary-{archs[0] if archs else 'iphoneos-arm64'}/")
+    dist_release = os.path.join(ROOT, "dists", suite, "Release")
+    with open(dist_release, "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(dlines) + "\n")
+
     print(f"[+] {len(entries)} 个包 -> Packages / Packages.gz / Packages.bz2 / Release")
+    print(f"[+] dists/{suite}/ 布局已生成（兜底）")
     for f in entries:
         print(f"    {f['Package']:<32} {f['Version']:<10} {f['Architecture']}")
     print(f"[+] origin: {cfg.get('origin')}")
