@@ -1,0 +1,33 @@
+Package: com.wsgshaha.homebarcustom
+Version: 1.4.0
+Architecture: iphoneos-arm64
+Priority: optional
+Section: Tweaks
+Depends: mobilesubstrate, preferenceloader, firmware (>= 16.0)
+Maintainer: wsgshaha
+Author: wsgshaha
+Name: HomeBarCustom
+Filename: ./debs/HomeBarCustom-arm64e-1.4.0.deb
+Size: 38976
+MD5sum: 9c62cbd1e70b7da945d3fd5be3a5eb4e
+SHA1: 0cde47f4f27debfe301c65f0f9bd3ecce70340ae
+SHA256: b01fe604a343eed936d0f6d54330f9b00c3b8818ad23e9740c3b7c5fc72a8ad3
+Description: Custom HomeBar width, height, color, and opacity
+
+Package: com.wsgshaha.Penicillin
+Version: 2.0.11
+Architecture: iphoneos-arm64
+Priority: optional
+Section: Tweaks
+Depends: mobilesubstrate, preferenceloader, firmware (>= 16.0)
+Maintainer: wsgshaha
+Author: wsgshaha
+Name: Penicillin
+Filename: ./debs/Penicillin-2.0.11.deb
+Size: 249016
+MD5sum: 48ae3040ef63c52dc7c605919785553b
+SHA1: 1757adb9807731416b9ab09b6719d0e40d60db0c
+SHA256: 4b90d5cb82126a3da04030b0a62542573fb63466986d17267beea8fff45f9ea1
+Description: 一款强大的屏蔽越狱检测工具
+ 本插件仅供学习之用，请于24小时内卸载，一切法律责任与本插件和作者无关
+Compatible-With: rootless

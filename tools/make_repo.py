@@ -1,0 +1,286 @@
+#!/usr/bin/env python3
+"""扫描 debs/ 目录，生成 apt 越狱源索引。
+
+产出（仓库根目录）：
+    Packages, Packages.gz, Packages.bz2   包索引
+    Release                               源元信息 + 校验和
+
+用法：
+    python tools/make_repo.py
+"""
+
+import bz2
+import gzip
+import hashlib
+import io
+import json
+import os
+import sys
+import tarfile
+import time
+from email.utils import formatdate
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# Packages 中推荐的字段顺序，其余字段原样追加在后
+FIELD_ORDER = [
+    "Package", "Version", "Architecture", "Multi-Arch", "Priority", "Section",
+    "Essential", "Depends", "Pre-Depends", "Recommends", "Suggests",
+    "Conflicts", "Breaks", "Replaces", "Provides", "Installed-Size",
+    "Maintainer", "Author", "Sponsor", "Name", "Filename", "Size",
+    "MD5sum", "SHA1", "SHA256", "Description", "Homepage", "Icon",
+    "Depiction", "Sileodepiction", "Tag", "Compatible-With",
+]
+
+
+def read_ar(data):
+    """解析 ar 归档，返回 [(name, bytes)]。"""
+    if data[:8] != b"!<arch>\n":
+        raise ValueError("不是 ar 归档（deb 头错误）")
+    members, off = [], 8
+    while off + 60 <= len(data):
+        hdr = data[off:off + 60]
+        name = hdr[0:16].decode("utf-8", "replace").strip().rstrip("/")
+        try:
+            size = int(hdr[48:58].decode("ascii").strip())
+        except ValueError:
+            break
+        members.append((name, data[off + 60:off + 60 + size]))
+        off += 60 + size + (size % 2)
+    return members
+
+
+def extract_control(deb_path):
+    """从 deb 中取出 control 文本。"""
+    with open(deb_path, "rb") as f:
+        data = f.read()
+
+    payload = None
+    for name, body in read_ar(data):
+        if name.startswith("control.tar"):
+            payload = (name, body)
+            break
+    if payload is None:
+        raise ValueError("deb 内没有 control.tar")
+
+    name, body = payload
+    if name.endswith(".gz"):
+        raw = gzip.decompress(body)
+    elif name.endswith(".xz"):
+        import lzma
+        raw = lzma.decompress(body)
+    elif name.endswith(".zst"):
+        raise ValueError("不支持 zstd 压缩的 control.tar，请用 dpkg-deb 重新打包")
+    else:
+        raw = body
+
+    with tarfile.open(fileobj=io.BytesIO(raw)) as tf:
+        for m in tf.getmembers():
+            if m.name.lstrip("./") == "control":
+                return tf.extractfile(m).read().decode("utf-8", "replace")
+    raise ValueError("control.tar 内没有 control 文件")
+
+
+def parse_control(text):
+    """解析 deb822 文本为有序 dict 列表（支持多值段落，一般只有一个）。"""
+    stanzas, cur, last = [], {}, None
+    for line in text.replace("\r\n", "\n").split("\n"):
+        if not line.strip():
+            if cur:
+                stanzas.append(cur)
+                cur, last = {}, None
+            continue
+        if line[0] in " \t" and last:
+            cur[last] += "\n" + line.rstrip()
+            continue
+        if ":" not in line:
+            continue
+        key, val = line.split(":", 1)
+        last = key.strip()
+        cur[last] = val.strip()
+    if cur:
+        stanzas.append(cur)
+    return stanzas
+
+
+def dpkg_compare(a, b):
+    """简化版 dpkg 版本比较，返回 -1/0/1。"""
+    def split(v):
+        epoch = 0
+        if ":" in v:
+            e, v = v.split(":", 1)
+            epoch = int(e) if e.isdigit() else 0
+        if "-" in v:
+            up, rev = v.rsplit("-", 1)
+        else:
+            up, rev = v, ""
+        return epoch, up, rev
+
+    def order(c):
+        if c == "~":
+            return -1
+        if c.isdigit():
+            return 0
+        if c.isalpha():
+            return ord(c)
+        return ord(c) + 256
+
+    def cmp_part(x, y):
+        i = j = 0
+        while i < len(x) or j < len(y):
+            while (i < len(x) and not x[i].isdigit()) or (j < len(y) and not y[j].isdigit()):
+                cx = order(x[i]) if i < len(x) and not x[i].isdigit() else 0
+                cy = order(y[j]) if j < len(y) and not y[j].isdigit() else 0
+                if cx != cy:
+                    return -1 if cx < cy else 1
+                i += 1 if i < len(x) and not x[i].isdigit() else 0
+                j += 1 if j < len(y) and not y[j].isdigit() else 0
+            si = i
+            while i < len(x) and x[i].isdigit():
+                i += 1
+            sj = j
+            while j < len(y) and y[j].isdigit():
+                j += 1
+            nx = int(x[si:i] or 0)
+            ny = int(y[sj:j] or 0)
+            if nx != ny:
+                return -1 if nx < ny else 1
+        return 0
+
+    ea, ua, ra = split(a)
+    eb, ub, rb = split(b)
+    if ea != eb:
+        return -1 if ea < eb else 1
+    r = cmp_part(ua, ub)
+    if r:
+        return r
+    return cmp_part(ra, rb)
+
+
+def checksums(path):
+    md5, sha1, sha256 = hashlib.md5(), hashlib.sha1(), hashlib.sha256()
+    size = 0
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            size += len(chunk)
+            md5.update(chunk)
+            sha1.update(chunk)
+            sha256.update(chunk)
+    return size, md5.hexdigest(), sha1.hexdigest(), sha256.hexdigest()
+
+
+def format_stanza(fields):
+    """按推荐顺序输出 deb822 段落。"""
+    keys = [k for k in FIELD_ORDER if k in fields]
+    keys += [k for k in fields if k not in keys]
+    lines = []
+    for k in keys:
+        v = fields[k]
+        if "\n" in v:
+            head, *rest = v.split("\n")
+            lines.append(f"{k}: {head}")
+            lines.extend(rest)
+        else:
+            lines.append(f"{k}: {v}")
+    return "\n".join(lines)
+
+
+def main():
+    cfg_path = os.path.join(ROOT, "repo.json")
+    with open(cfg_path, encoding="utf-8") as f:
+        cfg = json.load(f)
+
+    debs_dir = os.path.join(ROOT, cfg.get("debs_dir", "debs"))
+    if not os.path.isdir(debs_dir):
+        print(f"[!] 目录不存在: {debs_dir}", file=sys.stderr)
+        return 1
+
+    entries, errors = [], []
+    for fn in sorted(os.listdir(debs_dir)):
+        if not fn.endswith(".deb"):
+            continue
+        path = os.path.join(debs_dir, fn)
+        try:
+            stanzas = parse_control(extract_control(path))
+        except Exception as e:
+            errors.append(f"{fn}: {e}")
+            continue
+        if not stanzas:
+            errors.append(f"{fn}: control 为空")
+            continue
+        fields = stanzas[0]
+        size, md5, sha1, sha256 = checksums(path)
+        fields["Filename"] = f"./{cfg.get('debs_dir', 'debs')}/{fn}"
+        fields["Size"] = str(size)
+        fields["MD5sum"] = md5
+        fields["SHA1"] = sha1
+        fields["SHA256"] = sha256
+        fields.setdefault("Priority", "optional")
+        entries.append(fields)
+
+    if errors:
+        for e in errors:
+            print(f"[!] {e}", file=sys.stderr)
+        print("[!] 存在解析失败的包，已中止（避免生成残缺索引）", file=sys.stderr)
+        return 1
+
+    if not entries:
+        print("[!] debs/ 下没有 .deb 文件", file=sys.stderr)
+        return 1
+
+    entries.sort(key=lambda f: (f.get("Package", "").lower(),
+                                _Reverser(f.get("Version", ""))))
+
+    body = "\n\n".join(format_stanza(f) for f in entries) + "\n"
+    raw = body.encode("utf-8")
+
+    out = {}
+    out["Packages"] = raw
+    out["Packages.gz"] = gzip.compress(raw, 9, mtime=0)
+    out["Packages.bz2"] = bz2.compress(raw, 9)
+
+    for name, content in out.items():
+        with open(os.path.join(ROOT, name), "wb") as f:
+            f.write(content)
+
+    # Release
+    archs = sorted({a for f in entries
+                    for a in f.get("Architecture", "").split() if a})
+    lines = [
+        f"Origin: {cfg.get('label', 'My Repo')}",
+        f"Label: {cfg.get('label', 'My Repo')}",
+        f"Suite: {cfg.get('suite', 'stable')}",
+        f"Version: {time.strftime('%Y%m%d%H%M')}",
+        f"Codename: {cfg.get('codename', 'ios')}",
+        f"Architectures: {' '.join(archs) or 'iphoneos-arm64'}",
+        f"Description: {cfg.get('description', '')}",
+        f"Date: {formatdate(usegmt=True)}",
+    ]
+    for algo, key in (("MD5Sum", "MD5sum"), ("SHA1", "SHA1"), ("SHA256", "SHA256")):
+        lines.append(f"{algo}:")
+        for name in ("Packages", "Packages.gz", "Packages.bz2"):
+            h = hashlib.new(algo.lower().replace("sum", ""))
+            h.update(out[name])
+            lines.append(f" {h.hexdigest()} {len(out[name]):>16} {name}")
+    with open(os.path.join(ROOT, "Release"), "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(lines) + "\n")
+
+    print(f"[+] {len(entries)} 个包 -> Packages / Packages.gz / Packages.bz2 / Release")
+    for f in entries:
+        print(f"    {f['Package']:<32} {f['Version']:<10} {f['Architecture']}")
+    print(f"[+] origin: {cfg.get('origin')}")
+    return 0
+
+
+class _Reverser:
+    """让 sort 时版本号降序。"""
+
+    def __init__(self, v):
+        self.v = v
+
+    def __lt__(self, other):
+        return dpkg_compare(self.v, other.v) > 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

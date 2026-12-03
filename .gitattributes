@@ -1,0 +1,8 @@
+# 索引文件必须是 LF，CRLF 会让 apt 解析出带 \r 的字段
+* text=auto eol=lf
+Packages     text eol=lf
+Release      text eol=lf
+*.deb        binary
+*.png        binary
+*.gz         binary
+*.bz2        binary

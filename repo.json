@@ -1,0 +1,9 @@
+{
+  "origin": "https://wsgshaha.github.io/repo/",
+  "label": "wsgshaha 的源",
+  "suite": "stable",
+  "codename": "ios",
+  "description": "Penicillin / HomeBarCustom 等自用插件",
+  "icon": "CydiaIcon.png",
+  "debs_dir": "debs"
+}

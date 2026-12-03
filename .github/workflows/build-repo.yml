@@ -1,0 +1,42 @@
+name: Build Repo Index
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "debs/**"
+      - "repo.json"
+      - "tools/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-index
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Generate Packages / Release
+        run: python3 tools/make_repo.py
+
+      - name: Commit index
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Packages Packages.gz Packages.bz2 Release
+          if git diff --cached --quiet; then
+            echo "索引无变化"
+          else
+            git commit -m "chore(repo): 重建索引 [skip ci]"
+            git push
+          fi
