@@ -247,10 +247,11 @@ def main():
     archs = sorted({a for f in entries
                     for a in f.get("Architecture", "").split() if a})
     arch_str = " ".join(archs) or "iphoneos-arm64"
-    # Sileo/apt 解析 Release 时对非 ASCII 和 "GMT" 时区很脆，
-    # 统一输出 ASCII + UTC，否则报 "Could not parse release file"。
-    date = formatdate(usegmt=True).replace(" GMT", " UTC")
-    version = time.strftime("%Y%m%d%H%M")
+    # Sileo/apt 解析 Release 时对非 ASCII 和时区写法很脆：
+    # 必须用 "+0000"（Chariz / Havoc / Packix 都是这个写法），
+    # 写成 UTC 或 GMT 会直接报 "Could not parse release file"。
+    date = formatdate(usegmt=True).replace(" GMT", " +0000")
+    version = "1.0"
     suite = cfg.get("suite", "stable")
     comp = "main"
 
