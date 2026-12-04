@@ -15,6 +15,24 @@ SHA256: b01fe604a343eed936d0f6d54330f9b00c3b8818ad23e9740c3b7c5fc72a8ad3
 Description: Custom HomeBar width, height, color, and opacity
 
 Package: com.wsgshaha.Penicillin
+Version: 2.0.13
+Architecture: iphoneos-arm64
+Priority: optional
+Section: Tweaks
+Depends: mobilesubstrate, preferenceloader, firmware (>= 16.0)
+Maintainer: wsgshaha
+Author: wsgshaha
+Name: Penicillin
+Filename: ./debs/Penicillin-2.0.13.deb
+Size: 249600
+MD5sum: 4f22fb9e8bf9014dcea876d68f13199c
+SHA1: d90c057cf55559d10b3b7d593f53f1de0110b2a1
+SHA256: ea8101ce753efdaad74005d530ebd17d41de4730400f11cdd6918e731605877d
+Description: 一款强大的屏蔽越狱检测工具
+ 本插件仅供学习之用，安装后请于24小时内删除，一切法律责任与本插件和作者无关
+Compatible-With: rootless
+
+Package: com.wsgshaha.Penicillin
 Version: 2.0.11
 Architecture: iphoneos-arm64
 Priority: optional
@@ -31,3 +49,19 @@ SHA256: 4b90d5cb82126a3da04030b0a62542573fb63466986d17267beea8fff45f9ea1
 Description: 一款强大的屏蔽越狱检测工具
  本插件仅供学习之用，请于24小时内卸载，一切法律责任与本插件和作者无关
 Compatible-With: rootless
+
+Package: com.wsgshaha.snapmark
+Version: 2.8.0
+Architecture: iphoneos-arm64
+Priority: optional
+Section: Tweaks
+Depends: mobilesubstrate, preferenceloader, firmware (>= 16.0)
+Maintainer: wsgshaha
+Author: wsgshaha
+Name: SnapMark
+Filename: ./debs/SnapMark-arm64e.deb
+Size: 63624
+MD5sum: 9b98bacab6906e1422ddf95ddc7e55c9
+SHA1: 091e6b7a4cd7572fe032c63891f4530f34db9aea
+SHA256: 953b44775d616a034804f34423ff615273d16d45289a153a58a91dce9901da65
+Description: 给原生相机添加水印信息
