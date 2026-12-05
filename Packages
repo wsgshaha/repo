@@ -51,6 +51,22 @@ Description: 一款强大的屏蔽越狱检测工具
 Compatible-With: rootless
 
 Package: com.wsgshaha.snapmark
+Version: 2.9.0
+Architecture: iphoneos-arm64
+Priority: optional
+Section: Tweaks
+Depends: mobilesubstrate, preferenceloader, firmware (>= 16.0)
+Maintainer: wsgshaha
+Author: wsgshaha
+Name: SnapMark
+Filename: ./debs/SnapMark-arm64e-2.9.0.deb
+Size: 66692
+MD5sum: 9c3284be927123429226e8243f8a3843
+SHA1: 812508181798b01fdb2914515001069c7f9b15cc
+SHA256: c78e9e84329ce262d54fbd50c3ec68d5c8720476b20121316f8b6b7ecb5ca7d9
+Description: 给系统原生相机添加水印信息功能
+
+Package: com.wsgshaha.snapmark
 Version: 2.8.0
 Architecture: iphoneos-arm64
 Priority: optional

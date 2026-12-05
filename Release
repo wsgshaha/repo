@@ -6,16 +6,16 @@ Codename: ios
 Architectures: iphoneos-arm64
 Components: main
 Description: Penicillin and HomeBarCustom tweaks for rootless jailbreaks
-Date: Fri, 04 Dec 2026 12:10:35 +0000
+Date: Sat, 05 Dec 2026 07:56:19 +0000
 MD5Sum:
- e7144919175bb8979f7e809153bff80b             2266 Packages
- b85c4ca2d3e671401af37a19116df55b             1009 Packages.gz
- c21f0e02ac02821513d85c9846e38c4b             1139 Packages.bz2
+ 39d366e14947c4b6b8f0c0e8f4596695             2768 Packages
+ dcbbcd89c75d930a5d193e6b6937169f             1133 Packages.gz
+ e50616ce8aabb2ace71de322d7c2f1d0             1314 Packages.bz2
 SHA1:
- f2440d6637117b47ccb814fcd37b0aca012ade67             2266 Packages
- 0843681d6b65a02933ef1f92742bd73f5ff50c05             1009 Packages.gz
- fde64096ed90695bea264d4d5f36634afe267260             1139 Packages.bz2
+ f2f223cb260281c1843443919028075e47be9a37             2768 Packages
+ 8e351e77b59278bc8791a96a44362aedaab52efb             1133 Packages.gz
+ e08ead7b29a5f99847e13a14b2e3c3ee16dc29fc             1314 Packages.bz2
 SHA256:
- bbfb22d6ba43ba3f8800bf7c5c57fab2cfdfd54797d81e870dd7b2fc0ce425bc             2266 Packages
- 63f50d1293d3891fa2095ca683bb24f391193d71d23fab8bdf7d967deb4a613d             1009 Packages.gz
- d98cd93f9ba11bfd0dda52a55452c23895c7f4e9ba71163f811ddba31c8c798f             1139 Packages.bz2
+ d5334f51103fddc1e5343772a713dc81672c0de4fa2ad7df27599e46bbef7e24             2768 Packages
+ 287d92d6e696de44955d0c0b5505ed91a53221ddfd135468f0fe1ae3ed3c7b2e             1133 Packages.gz
+ d3fce90b641c10a63c54783dabbc37b74900a927097bc1c0bc861d5e63049fa5             1314 Packages.bz2
