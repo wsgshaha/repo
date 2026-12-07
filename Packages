@@ -13,6 +13,7 @@ MD5sum: 9c62cbd1e70b7da945d3fd5be3a5eb4e
 SHA1: 0cde47f4f27debfe301c65f0f9bd3ecce70340ae
 SHA256: b01fe604a343eed936d0f6d54330f9b00c3b8818ad23e9740c3b7c5fc72a8ad3
 Description: Custom HomeBar width, height, color, and opacity
+Icon: ./icons/com.wsgshaha.homebarcustom.png
 SileoDepiction: https://wsgshaha.github.io/repo/depictions/com.wsgshaha.homebarcustom.json
 
 Package: com.wsgshaha.Penicillin
@@ -31,6 +32,7 @@ SHA1: d90c057cf55559d10b3b7d593f53f1de0110b2a1
 SHA256: ea8101ce753efdaad74005d530ebd17d41de4730400f11cdd6918e731605877d
 Description: 一款强大的屏蔽越狱检测工具
  本插件仅供学习之用，安装后请于24小时内删除，一切法律责任与本插件和作者无关
+Icon: ./icons/com.wsgshaha.Penicillin.png
 Compatible-With: rootless
 SileoDepiction: https://wsgshaha.github.io/repo/depictions/com.wsgshaha.Penicillin.json
 
@@ -50,6 +52,7 @@ SHA1: 1757adb9807731416b9ab09b6719d0e40d60db0c
 SHA256: 4b90d5cb82126a3da04030b0a62542573fb63466986d17267beea8fff45f9ea1
 Description: 一款强大的屏蔽越狱检测工具
  本插件仅供学习之用，请于24小时内卸载，一切法律责任与本插件和作者无关
+Icon: ./icons/com.wsgshaha.Penicillin.png
 Compatible-With: rootless
 SileoDepiction: https://wsgshaha.github.io/repo/depictions/com.wsgshaha.Penicillin.json
 
@@ -68,6 +71,7 @@ MD5sum: 9c3284be927123429226e8243f8a3843
 SHA1: 812508181798b01fdb2914515001069c7f9b15cc
 SHA256: c78e9e84329ce262d54fbd50c3ec68d5c8720476b20121316f8b6b7ecb5ca7d9
 Description: 给系统原生相机添加水印信息功能
+Icon: ./icons/com.wsgshaha.snapmark.png
 SileoDepiction: https://wsgshaha.github.io/repo/depictions/com.wsgshaha.snapmark.json
 
 Package: com.wsgshaha.snapmark
@@ -85,4 +89,5 @@ MD5sum: 9b98bacab6906e1422ddf95ddc7e55c9
 SHA1: 091e6b7a4cd7572fe032c63891f4530f34db9aea
 SHA256: 953b44775d616a034804f34423ff615273d16d45289a153a58a91dce9901da65
 Description: 给原生相机添加水印信息
+Icon: ./icons/com.wsgshaha.snapmark.png
 SileoDepiction: https://wsgshaha.github.io/repo/depictions/com.wsgshaha.snapmark.json

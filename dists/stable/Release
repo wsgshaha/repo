@@ -6,16 +6,16 @@ Codename: ios
 Architectures: iphoneos-arm64
 Components: main
 Description: Penicillin and HomeBarCustom tweaks for rootless jailbreaks
-Date: Mon, 07 Dec 2026 01:37:46 +0000
+Date: Mon, 07 Dec 2026 02:16:36 +0000
 MD5Sum:
- 19acf01a7c3fe502d3f60e36a9bf1d37             3207 main/binary-iphoneos-arm64/Packages
- 262bb216569a958e969f3a5ec46f6b2c             1190 main/binary-iphoneos-arm64/Packages.gz
- 44728b01602e4c9a1cb2de2d06e0fd2c             1377 main/binary-iphoneos-arm64/Packages.bz2
+ 8243485fe08e1d697ced715209eefc94             3416 main/binary-iphoneos-arm64/Packages
+ daf2aa7b8e117b32c40ec25f23c8fe83             1219 main/binary-iphoneos-arm64/Packages.gz
+ 942b36e69eda6820d50e39f701a18e5d             1431 main/binary-iphoneos-arm64/Packages.bz2
 SHA1:
- 2fcd2aed9b0b27046a62d114fb70c6f344bf6637             3207 main/binary-iphoneos-arm64/Packages
- e2d089eb25f95326a0faa7eec2a2051b42f3e496             1190 main/binary-iphoneos-arm64/Packages.gz
- 8690e5f72fdc88d11bf9433048a701a1e7b7a511             1377 main/binary-iphoneos-arm64/Packages.bz2
+ 64cfe73d6a4d860f16bbf3b94a27e80e58450224             3416 main/binary-iphoneos-arm64/Packages
+ 23e74c5cbb2477f2d7366a7dcc16ff84071dd32c             1219 main/binary-iphoneos-arm64/Packages.gz
+ e715216d0edda3ce0da24dbbcf31c89cc16af1d7             1431 main/binary-iphoneos-arm64/Packages.bz2
 SHA256:
- f1b7bad5df02151cf5beee7b080e3d907f09457485e7268a0bd75d0e0d92c557             3207 main/binary-iphoneos-arm64/Packages
- 19cf4d4adf94895597c665e5fa6ea109b5ea1a6547fae2bada4dc705a8262a10             1190 main/binary-iphoneos-arm64/Packages.gz
- c550ee52a8e5d8041e50367bed84294909626ad625a73ccefc82b0c81d727bb5             1377 main/binary-iphoneos-arm64/Packages.bz2
+ db75366c17cad39d3be9cd444158a3fc492365b9723ab3458c985b4de192de41             3416 main/binary-iphoneos-arm64/Packages
+ dc66fba9bf93b63c9ad545e5b92db692174c1d5f2bb66e7822907b0541481fe4             1219 main/binary-iphoneos-arm64/Packages.gz
+ 98b587354c3c2f852cb081f4cc2c0e2bbe374cf86d927999a1fe02d41c68da69             1431 main/binary-iphoneos-arm64/Packages.bz2

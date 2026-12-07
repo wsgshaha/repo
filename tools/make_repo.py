@@ -83,6 +83,36 @@ def extract_control(deb_path):
     raise ValueError("control.tar 内没有 control 文件")
 
 
+def extract_icon(deb_path):
+    """从 deb 的 data.tar 中取 PreferenceBundle 的 icon@3x.png（无则 icon.png）。"""
+    with open(deb_path, "rb") as f:
+        data = f.read()
+    payload = None
+    for name, body in read_ar(data):
+        if name.startswith("data.tar"):
+            payload = (name, body)
+            break
+    if payload is None:
+        return None
+    name, body = payload
+    if name.endswith(".gz"):
+        raw = gzip.decompress(body)
+    elif name.endswith(".xz"):
+        import lzma
+        raw = lzma.decompress(body)
+    else:
+        raw = body
+    with tarfile.open(fileobj=io.BytesIO(raw)) as tf:
+        members = [m for m in tf.getmembers()
+                   if m.isfile() and "PreferenceBundle" in m.name
+                   and m.name.rsplit("/", 1)[-1] in ("icon@3x.png", "icon@2x.png", "icon.png")]
+        for want in ("icon@3x.png", "icon@2x.png", "icon.png"):
+            for m in members:
+                if m.name.endswith(want):
+                    return tf.extractfile(m).read()
+    return None
+
+
 def parse_control(text):
     """解析 deb822 文本为有序 dict 列表（支持多值段落，一般只有一个）。"""
     stanzas, cur, last = [], {}, None
@@ -197,6 +227,9 @@ def main():
         print(f"[!] 目录不存在: {debs_dir}", file=sys.stderr)
         return 1
 
+    icons_dir = os.path.join(ROOT, "icons")
+    os.makedirs(icons_dir, exist_ok=True)
+
     entries, errors = [], []
     for fn in sorted(os.listdir(debs_dir)):
         if not fn.endswith(".deb"):
@@ -218,6 +251,12 @@ def main():
         fields["SHA1"] = sha1
         fields["SHA256"] = sha256
         fields.setdefault("Priority", "optional")
+        # 抽 deb 内图标到 icons/<包名>.png，Sileo 列表与详情页顶部会显示
+        icon = extract_icon(path)
+        if icon:
+            with open(os.path.join(icons_dir, f"{fields['Package']}.png"), "wb") as fp:
+                fp.write(icon)
+            fields["Icon"] = f"./icons/{fields['Package']}.png"
         entries.append(fields)
 
     if errors:
@@ -255,31 +294,65 @@ def main():
             notes = json.load(fp)
     default_note = "解决了一些已知问题"
 
+    # 更新时间：CHANGELOG.md 里该包最新一条所在日期（## YYYY-MM-DD）
+    updated = {}
+    ch_path = os.path.join(ROOT, "CHANGELOG.md")
+    if os.path.isfile(ch_path):
+        date = ""
+        with open(ch_path, encoding="utf-8") as fp:
+            for line in fp:
+                if line.startswith("## "):
+                    date = line[3:].strip()
+                elif line.startswith("- ") and date:
+                    for pkg in latest:
+                        if f"`{pkg}`" in line:
+                            updated.setdefault(pkg, date)
+
     for f in entries:
         f["SileoDepiction"] = f"{origin}depictions/{f['Package']}.json"
 
+    def table_row(left, right):
+        """一行两列，每格是「标题 / 值」上下排列。"""
+        cell = lambda title, val: {
+            "class": "DepictionStackView",
+            "views": [
+                {"class": "DepictionSubheaderView", "title": title,
+                 "useBottomMargin": False},
+                {"class": "DepictionMarkdownView", "markdown": val,
+                 "useSpacing": False},
+            ],
+        }
+        return {"class": "DepictionStackView", "orientation": "landscape",
+                "views": [cell(*left), cell(*right)]}
+
     for pkg, top in latest.items():
         desc = top.get("Description", "").replace("\n  ", "\n").strip()
-        # 支持系统：从 Depends 的 firmware (>= x) 提取，形如「iOS 16.0+」
+        # 支持系统：从 Depends 的 firmware (>= x) 提取
         m = re.search(r"firmware\s*\(>=\s*([\d.]+)", top.get("Depends", ""))
-        ios = ("iOS " + m.group(1) + "+") if m else "Rootless"
-        # Depends 一律写成 Rootless，不罗列底层依赖
+        ios = ("iOS " + m.group(1) + "+") if m else "iOS 16.0+"
+        kb_size = f"{int(top['Size']) / 1024:.1f} KB"
+        date = updated.get(pkg, "-")
+        author = top.get("Maintainer", "-")
+
         details = [
-            {"class": "DepictionMarkdownView",
-             "markdown": "\n".join([
-                 f"版本号：{top['Version']}",
-                 f"支持系统：{ios}",
-                 "Depends：Rootless",
-                 f"Maintainer：{top.get('Maintainer', '-')}",
-             ]),
-             "useSpacing": True},
-            {"class": "DepictionSeparatorView"},
+            {"class": "DepictionHeaderView", "title": "插件功能说明 (Description)"},
             {"class": "DepictionMarkdownView", "markdown": desc, "useSpacing": True},
+            {"class": "DepictionSeparatorView"},
+            {"class": "DepictionHeaderView", "title": "版本详细说明 (Details)"},
+            table_row(("当前版本 (Version)", top["Version"]),
+                      ("更新时间 (Updated)", date)),
+            table_row(("开发人员 (Developer)", author),
+                      ("系统兼容 (iOS Version)", ios)),
+            table_row(("插件大小 (Tweak size)", kb_size),
+                      ("支持语言 (Language)", "简体中文")),
         ]
         # 更新日志只留最新版一行 + 一句说明
         note = notes.get(pkg) or default_note
-        changelog = [{"class": "DepictionMarkdownView",
-                      "markdown": f"{top['Version']}\n{note}", "useSpacing": True}]
+        changelog = [
+            {"class": "DepictionHeaderView", "title": "更新日志 (Changelog)"},
+            {"class": "DepictionMarkdownView",
+             "markdown": f"{top['Version']}\n{note}", "useSpacing": True},
+        ]
         depiction = {
             "class": "DepictionTabView",
             "tabs": [

@@ -6,17 +6,128 @@
             "tabname": "Details",
             "views": [
                 {
+                    "class": "DepictionHeaderView",
+                    "title": "插件功能说明 (Description)"
+                },
+                {
                     "class": "DepictionMarkdownView",
-                    "markdown": "版本号：2.9.0\n支持系统：iOS 16.0+\nDepends：Rootless\nMaintainer：wsgshaha",
+                    "markdown": "给系统原生相机添加水印信息功能",
                     "useSpacing": true
                 },
                 {
                     "class": "DepictionSeparatorView"
                 },
                 {
-                    "class": "DepictionMarkdownView",
-                    "markdown": "给系统原生相机添加水印信息功能",
-                    "useSpacing": true
+                    "class": "DepictionHeaderView",
+                    "title": "版本详细说明 (Details)"
+                },
+                {
+                    "class": "DepictionStackView",
+                    "orientation": "landscape",
+                    "views": [
+                        {
+                            "class": "DepictionStackView",
+                            "views": [
+                                {
+                                    "class": "DepictionSubheaderView",
+                                    "title": "当前版本 (Version)",
+                                    "useBottomMargin": false
+                                },
+                                {
+                                    "class": "DepictionMarkdownView",
+                                    "markdown": "2.9.0",
+                                    "useSpacing": false
+                                }
+                            ]
+                        },
+                        {
+                            "class": "DepictionStackView",
+                            "views": [
+                                {
+                                    "class": "DepictionSubheaderView",
+                                    "title": "更新时间 (Updated)",
+                                    "useBottomMargin": false
+                                },
+                                {
+                                    "class": "DepictionMarkdownView",
+                                    "markdown": "2026-12-07",
+                                    "useSpacing": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "class": "DepictionStackView",
+                    "orientation": "landscape",
+                    "views": [
+                        {
+                            "class": "DepictionStackView",
+                            "views": [
+                                {
+                                    "class": "DepictionSubheaderView",
+                                    "title": "开发人员 (Developer)",
+                                    "useBottomMargin": false
+                                },
+                                {
+                                    "class": "DepictionMarkdownView",
+                                    "markdown": "wsgshaha",
+                                    "useSpacing": false
+                                }
+                            ]
+                        },
+                        {
+                            "class": "DepictionStackView",
+                            "views": [
+                                {
+                                    "class": "DepictionSubheaderView",
+                                    "title": "系统兼容 (iOS Version)",
+                                    "useBottomMargin": false
+                                },
+                                {
+                                    "class": "DepictionMarkdownView",
+                                    "markdown": "iOS 16.0+",
+                                    "useSpacing": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "class": "DepictionStackView",
+                    "orientation": "landscape",
+                    "views": [
+                        {
+                            "class": "DepictionStackView",
+                            "views": [
+                                {
+                                    "class": "DepictionSubheaderView",
+                                    "title": "插件大小 (Tweak size)",
+                                    "useBottomMargin": false
+                                },
+                                {
+                                    "class": "DepictionMarkdownView",
+                                    "markdown": "65.1 KB",
+                                    "useSpacing": false
+                                }
+                            ]
+                        },
+                        {
+                            "class": "DepictionStackView",
+                            "views": [
+                                {
+                                    "class": "DepictionSubheaderView",
+                                    "title": "支持语言 (Language)",
+                                    "useBottomMargin": false
+                                },
+                                {
+                                    "class": "DepictionMarkdownView",
+                                    "markdown": "简体中文",
+                                    "useSpacing": false
+                                }
+                            ]
+                        }
+                    ]
                 }
             ]
         },
@@ -24,6 +135,10 @@
             "class": "DepictionStackView",
             "tabname": "Changelog",
             "views": [
+                {
+                    "class": "DepictionHeaderView",
+                    "title": "更新日志 (Changelog)"
+                },
                 {
                     "class": "DepictionMarkdownView",
                     "markdown": "2.9.0\n优化水印功能，修复已知问题",
