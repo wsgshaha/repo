@@ -344,6 +344,12 @@ def main():
         # 首行直接跟在 "Description: " 后，后续行加一个空格作续行
         return "\n ".join(lines)
 
+    # depiction 仍用原始短描述：下面写进 Packages 的富文本会污染它，
+    # 导致开代理时详情页出现重复的 ### 标题。提前按 (包名,版本) 存一份。
+    raw_descriptions = {
+        (f["Package"], f["Version"]): f.get("Description", "") for f in entries
+    }
+
     for f in entries:
         f["SileoDepiction"] = f"{origin}depictions/{f['Package']}.json"
         f["Description"] = rich_description(f)
@@ -367,7 +373,8 @@ def main():
                 "views": [cell(*left), cell(*right)]}
 
     for pkg, top in latest.items():
-        desc = top.get("Description", "").replace("\n  ", "\n").strip()
+        desc = raw_descriptions.get((pkg, top["Version"]),
+                                    top.get("Description", "")).replace("\n  ", "\n").strip()
         kb_size = f"{int(top['Size']) / 1024:.1f} KB"
         date = updated.get(pkg, "-")
         author = top.get("Maintainer", "-")
