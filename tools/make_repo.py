@@ -317,19 +317,18 @@ def main():
         f["SileoDepiction"] = f"{origin}depictions/{f['Package']}.json"
 
     def table_row(left, right):
-        """一行两列，每格是「标题 / 值」上下排列。"""
-        # Sileo 没有 15pt gray bold 的原生组件：
-        #   DepictionSubheaderView 固定 14pt；
-        #   markdown #### 是 16pt bold 但走主题色；
-        #   markdown 引用 > 走 quote 色（darkGray）且 body 16pt。
-        # 用 "> **标题**" 得到「灰色 + 加粗 + 16pt」，是三个要求里最接近的组合。
+        """一行两列，每格「标题 / 值」上下排列，节奏固定。"""
+        # 审美重做：字段标题用 SubheaderView 不加粗（灰色 14pt 常规），
+        # 去掉之前 "> **标题**" 的加粗——整页只有分区标题一处加粗，字重降下来。
+        # useBottomMargin:False → 标题高 40pt；值 markdown 常规 16pt、左对齐，
+        # 每格固定 40+约20=60pt，三行间距一致，不再忽大忽小。
         cell = lambda title, val: {
             "class": "DepictionStackView",
             "views": [
-                {"class": "DepictionMarkdownView",
-                 "markdown": f"> **{title}**", "useSpacing": False},
+                {"class": "DepictionSubheaderView", "title": title,
+                 "useBottomMargin": False},
                 {"class": "DepictionMarkdownView", "markdown": val,
-                 "useSpacing": False},
+                 "useSpacing": False, "useMargins": True},
             ],
         }
         return {"class": "DepictionStackView", "orientation": "landscape",
@@ -341,15 +340,14 @@ def main():
         date = updated.get(pkg, "-")
         author = top.get("Maintainer", "-")
 
-        # Sileo native 组件里：HeaderView 固定 22pt、SubheaderView 固定 14pt，
-        # 只有 markdown 的 ### 是 18pt bold（DepictionFontCollection.heading3）。
-        # 分区标题用 ###；描述区 useSpacing=False 去掉上下 13pt 留白，
-        # 让标题与正文更贴近（Sileo 无法直接设置 1.5 倍行距）。
+        # 分区标题 = 全页唯一加粗层（### 18pt bold）。
+        # 标题与正文都 useSpacing=True → 两侧各 13pt 固定留白，
+        # 解决之前 useSpacing=False 导致标题贴正文、间距不匀的问题。
         section = lambda title: {"class": "DepictionMarkdownView",
-                                 "markdown": f"### {title}", "useSpacing": False}
+                                 "markdown": f"### {title}", "useSpacing": True}
         details = [
             section("插件功能说明 (Description)"),
-            {"class": "DepictionMarkdownView", "markdown": desc, "useSpacing": False},
+            {"class": "DepictionMarkdownView", "markdown": desc, "useSpacing": True},
             {"class": "DepictionSeparatorView"},
             section("版本详细说明 (Details)"),
             table_row(("当前版本 (Version)", top["Version"]),
@@ -359,11 +357,11 @@ def main():
             table_row(("插件大小 (Tweak size)", kb_size),
                       ("支持语言 (Language)", "简体中文")),
         ]
-        # 更新日志：去掉「更新日志 (Changelog)」标题，直接显示版本号 + 说明
+        # 更新日志：无标题，版本号加粗 + 说明；useSpacing=True 给均匀留白
         note = notes.get(pkg) or default_note
         changelog = [
             {"class": "DepictionMarkdownView",
-             "markdown": f"**{top['Version']}**\n- {note}", "useSpacing": False},
+             "markdown": f"**{top['Version']}**\n- {note}", "useSpacing": True},
         ]
         depiction = {
             "class": "DepictionTabView",
