@@ -3,7 +3,7 @@
   "label": "wsgshaha Repo",
   "suite": "stable",
   "codename": "ios",
-  "description": "Penicillin and HomeBarCustom tweaks for rootless jailbreaks",
+  "description": "Tweaks for rootless jailbreaks",
   "icon": "CydiaIcon.png",
   "debs_dir": "debs"
 }
