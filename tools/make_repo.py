@@ -258,7 +258,10 @@ def main():
         if icon:
             with open(os.path.join(icons_dir, f"{fields['Package']}.png"), "wb") as fp:
                 fp.write(icon)
-            fields["Icon"] = f"{cfg.get('origin', '').rstrip('/')}/icons/{fields['Package']}.png"
+            # ?v=2 用于打破 Sileo 对旧包「无图标」状态的缓存：
+            # 早期 Icon 写相对路径时 URL(string:) 返回 nil，Sileo 记住了默认扳手。
+            # 换一个 URL 字符串可强制它重新下载图标。
+            fields["Icon"] = f"{cfg.get('origin', '').rstrip('/')}/icons/{fields['Package']}.png?v=2"
         entries.append(fields)
 
     if errors:
@@ -315,11 +318,16 @@ def main():
 
     def table_row(left, right):
         """一行两列，每格是「标题 / 值」上下排列。"""
+        # Sileo 没有 15pt gray bold 的原生组件：
+        #   DepictionSubheaderView 固定 14pt；
+        #   markdown #### 是 16pt bold 但走主题色；
+        #   markdown 引用 > 走 quote 色（darkGray）且 body 16pt。
+        # 用 "> **标题**" 得到「灰色 + 加粗 + 16pt」，是三个要求里最接近的组合。
         cell = lambda title, val: {
             "class": "DepictionStackView",
             "views": [
-                {"class": "DepictionSubheaderView", "title": title,
-                 "useBottomMargin": False, "useBoldText": True},
+                {"class": "DepictionMarkdownView",
+                 "markdown": f"> **{title}**", "useSpacing": False},
                 {"class": "DepictionMarkdownView", "markdown": val,
                  "useSpacing": False},
             ],
@@ -333,12 +341,15 @@ def main():
         date = updated.get(pkg, "-")
         author = top.get("Maintainer", "-")
 
-        # Divergence: HeaderView 固定 22pt bold 太大；SubheaderView 14pt 更合适。
-        section = lambda title: {"class": "DepictionSubheaderView", "title": title,
-                                 "useBoldText": True}
+        # Sileo native 组件里：HeaderView 固定 22pt、SubheaderView 固定 14pt，
+        # 只有 markdown 的 ### 是 18pt bold（DepictionFontCollection.heading3）。
+        # 分区标题用 ###；描述区 useSpacing=False 去掉上下 13pt 留白，
+        # 让标题与正文更贴近（Sileo 无法直接设置 1.5 倍行距）。
+        section = lambda title: {"class": "DepictionMarkdownView",
+                                 "markdown": f"### {title}", "useSpacing": False}
         details = [
             section("插件功能说明 (Description)"),
-            {"class": "DepictionMarkdownView", "markdown": desc, "useSpacing": True},
+            {"class": "DepictionMarkdownView", "markdown": desc, "useSpacing": False},
             {"class": "DepictionSeparatorView"},
             section("版本详细说明 (Details)"),
             table_row(("当前版本 (Version)", top["Version"]),
@@ -348,12 +359,11 @@ def main():
             table_row(("插件大小 (Tweak size)", kb_size),
                       ("支持语言 (Language)", "简体中文")),
         ]
-        # 更新日志：版本号加粗（markdown **），说明前加短横线
+        # 更新日志：去掉「更新日志 (Changelog)」标题，直接显示版本号 + 说明
         note = notes.get(pkg) or default_note
         changelog = [
-            section("更新日志 (Changelog)"),
             {"class": "DepictionMarkdownView",
-             "markdown": f"**{top['Version']}**\n- {note}", "useSpacing": True},
+             "markdown": f"**{top['Version']}**\n- {note}", "useSpacing": False},
         ]
         depiction = {
             "class": "DepictionTabView",

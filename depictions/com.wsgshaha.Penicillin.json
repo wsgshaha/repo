@@ -1,28 +1,28 @@
 {
     "class": "DepictionTabView",
-    "headerImage": "https://wsgshaha.github.io/repo/icons/com.wsgshaha.Penicillin.png",
+    "headerImage": "https://wsgshaha.github.io/repo/icons/com.wsgshaha.Penicillin.png?v=2",
     "tabs": [
         {
             "class": "DepictionStackView",
             "tabname": "Details",
             "views": [
                 {
-                    "class": "DepictionSubheaderView",
-                    "title": "插件功能说明 (Description)",
-                    "useBoldText": true
+                    "class": "DepictionMarkdownView",
+                    "markdown": "### 插件功能说明 (Description)",
+                    "useSpacing": false
                 },
                 {
                     "class": "DepictionMarkdownView",
                     "markdown": "一款强大的屏蔽越狱检测工具\n 本插件仅供学习之用，安装后请于24小时内删除，一切法律责任与本插件和作者无关",
-                    "useSpacing": true
+                    "useSpacing": false
                 },
                 {
                     "class": "DepictionSeparatorView"
                 },
                 {
-                    "class": "DepictionSubheaderView",
-                    "title": "版本详细说明 (Details)",
-                    "useBoldText": true
+                    "class": "DepictionMarkdownView",
+                    "markdown": "### 版本详细说明 (Details)",
+                    "useSpacing": false
                 },
                 {
                     "class": "DepictionStackView",
@@ -32,10 +32,9 @@
                             "class": "DepictionStackView",
                             "views": [
                                 {
-                                    "class": "DepictionSubheaderView",
-                                    "title": "当前版本 (Version)",
-                                    "useBottomMargin": false,
-                                    "useBoldText": true
+                                    "class": "DepictionMarkdownView",
+                                    "markdown": "> **当前版本 (Version)**",
+                                    "useSpacing": false
                                 },
                                 {
                                     "class": "DepictionMarkdownView",
@@ -48,10 +47,9 @@
                             "class": "DepictionStackView",
                             "views": [
                                 {
-                                    "class": "DepictionSubheaderView",
-                                    "title": "更新时间 (Updated)",
-                                    "useBottomMargin": false,
-                                    "useBoldText": true
+                                    "class": "DepictionMarkdownView",
+                                    "markdown": "> **更新时间 (Updated)**",
+                                    "useSpacing": false
                                 },
                                 {
                                     "class": "DepictionMarkdownView",
@@ -70,10 +68,9 @@
                             "class": "DepictionStackView",
                             "views": [
                                 {
-                                    "class": "DepictionSubheaderView",
-                                    "title": "开发人员 (Developer)",
-                                    "useBottomMargin": false,
-                                    "useBoldText": true
+                                    "class": "DepictionMarkdownView",
+                                    "markdown": "> **开发人员 (Developer)**",
+                                    "useSpacing": false
                                 },
                                 {
                                     "class": "DepictionMarkdownView",
@@ -86,10 +83,9 @@
                             "class": "DepictionStackView",
                             "views": [
                                 {
-                                    "class": "DepictionSubheaderView",
-                                    "title": "系统兼容 (iOS Version)",
-                                    "useBottomMargin": false,
-                                    "useBoldText": true
+                                    "class": "DepictionMarkdownView",
+                                    "markdown": "> **系统兼容 (iOS Version)**",
+                                    "useSpacing": false
                                 },
                                 {
                                     "class": "DepictionMarkdownView",
@@ -108,10 +104,9 @@
                             "class": "DepictionStackView",
                             "views": [
                                 {
-                                    "class": "DepictionSubheaderView",
-                                    "title": "插件大小 (Tweak size)",
-                                    "useBottomMargin": false,
-                                    "useBoldText": true
+                                    "class": "DepictionMarkdownView",
+                                    "markdown": "> **插件大小 (Tweak size)**",
+                                    "useSpacing": false
                                 },
                                 {
                                     "class": "DepictionMarkdownView",
@@ -124,10 +119,9 @@
                             "class": "DepictionStackView",
                             "views": [
                                 {
-                                    "class": "DepictionSubheaderView",
-                                    "title": "支持语言 (Language)",
-                                    "useBottomMargin": false,
-                                    "useBoldText": true
+                                    "class": "DepictionMarkdownView",
+                                    "markdown": "> **支持语言 (Language)**",
+                                    "useSpacing": false
                                 },
                                 {
                                     "class": "DepictionMarkdownView",
@@ -145,14 +139,9 @@
             "tabname": "Changelog",
             "views": [
                 {
-                    "class": "DepictionSubheaderView",
-                    "title": "更新日志 (Changelog)",
-                    "useBoldText": true
-                },
-                {
                     "class": "DepictionMarkdownView",
                     "markdown": "**2.0.13**\n- 提升越狱检测屏蔽稳定性",
-                    "useSpacing": true
+                    "useSpacing": false
                 }
             ]
         }
