@@ -4,6 +4,7 @@
 产出（仓库根目录）：
     Packages, Packages.gz, Packages.bz2   包索引
     Release                               源元信息 + 校验和
+    depictions/<package>.json             Sileo native depiction（详情 + 更新日志）
 
 用法：
     python tools/make_repo.py
@@ -230,6 +231,70 @@ def main():
 
     entries.sort(key=lambda f: (f.get("Package", "").lower(),
                                 _Reverser(f.get("Version", ""))))
+
+    # ---- Sileo native depiction ----
+    # Sileo 的 PackageViewController.reloadData()：
+    # 有 SileoDepiction 字段 → 下载 JSON，用 parseNativeDepiction 替换默认两个 tab；
+    # 没有 → 硬编码「详情=Description」+「更新日志=不可用」（截图里的症状）。
+    # 所以每个包都要有一个 JSON，里面的 tabs 同时给出详情与更新日志。
+    origin = cfg.get("origin", "").rstrip("/") + "/"
+    dep_dir = os.path.join(ROOT, "depictions")
+    os.makedirs(dep_dir, exist_ok=True)
+    # 按包名聚合所有版本；详情用「最新版本」（Sileo 也会解析到最新版），
+    # 更新日志列全部版本。entries 已按包名 + 版本降序排好。
+    versions = {}
+    latest = {}
+    for f in entries:
+        pkg = f["Package"]
+        versions.setdefault(pkg, []).append(f["Version"])
+        latest.setdefault(pkg, f)
+
+    # CHANGELOG.md 里带包名的行，作为该包更新日志的说明文字
+    notes = {}
+    ch_path = os.path.join(ROOT, "CHANGELOG.md")
+    if os.path.isfile(ch_path):
+        with open(ch_path, encoding="utf-8") as fp:
+            for line in fp:
+                if not line.startswith("- "):
+                    continue
+                for pkg in versions:
+                    if f"`{pkg}`" in line:
+                        notes.setdefault(pkg, []).append(line[2:].strip())
+
+    from functools import cmp_to_key
+    for f in entries:
+        f["SileoDepiction"] = f"{origin}depictions/{f['Package']}.json"
+
+    for pkg, top in latest.items():
+        desc = top.get("Description", "").replace("\n  ", "\n").strip()
+        details = [
+            {"class": "DepictionMarkdownView", "markdown": desc, "useSpacing": True},
+            {"class": "DepictionSeparatorView"},
+            {"class": "DepictionTableTextView", "title": "Version", "text": top["Version"]},
+            {"class": "DepictionTableTextView", "title": "Architecture", "text": top["Architecture"]},
+            {"class": "DepictionTableTextView", "title": "Depends", "text": top.get("Depends", "-")},
+            {"class": "DepictionTableTextView", "title": "Maintainer", "text": top.get("Maintainer", "-")},
+            {"class": "DepictionSpacerView", "spacing": 8},
+            {"class": "DepictionSubheaderView", "title": pkg, "alignment": 1},
+        ]
+        vs = sorted(set(versions[pkg]), key=cmp_to_key(lambda a, b: dpkg_compare(b, a)))
+        parts = [f"### {v}" for v in vs]
+        if notes.get(pkg):
+            parts.append("")
+            parts += [f"- {n}" for n in notes[pkg]]
+        changelog = [{"class": "DepictionMarkdownView",
+                      "markdown": "\n".join(parts), "useSpacing": True}]
+        depiction = {
+            "class": "DepictionTabView",
+            "tabs": [
+                {"class": "DepictionStackView", "tabname": "Details", "views": details},
+                {"class": "DepictionStackView", "tabname": "Changelog", "views": changelog},
+            ],
+        }
+        with open(os.path.join(dep_dir, f"{pkg}.json"), "w",
+                  encoding="utf-8", newline="\n") as fp:
+            json.dump(depiction, fp, ensure_ascii=False, indent=4)
+            fp.write("\n")
 
     body = "\n\n".join(format_stanza(f) for f in entries) + "\n"
     raw = body.encode("utf-8")
