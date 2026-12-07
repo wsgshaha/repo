@@ -313,8 +313,40 @@ def main():
                         if f"`{pkg}`" in line:
                             updated.setdefault(pkg, date)
 
+    # 双轨详情：Sileo 先渲染 Description（markdown），再异步拉 SileoDepiction。
+    # 拉取失败（不开代理、github.io 不通）时 Sileo 直接 return，保留默认视图。
+    # 因此把富文本也写进 Description，让离线/无代理时仍能看到完整信息。
+    # 注意：Debian control 续行必须以空格开头，parse_control 才会拼回同一字段。
+    def rich_description(fields):
+        pkg = fields["Package"]
+        raw_desc = fields.get("Description", "").replace("\n ", "\n").strip()
+        note = notes.get(pkg) or default_note
+        size_kb = f"{int(fields['Size']) / 1024:.1f} KB"
+        update = updated.get(pkg, "-")
+        # 不放空行：debian control 的「空格续行」会被解析器 strip 成空行，
+        # 从而提前结束段落。ATX 标题(###)本身不依赖前置空行。
+        lines = [
+            "### 插件功能说明",
+            raw_desc,
+            "### 版本详细说明",
+            # 用列表项保证每项独立成行：Down 会合并连续文本行，
+            # 而 control 解析器的 rstrip() 会吃掉 markdown 行尾硬换行空格。
+            f"- 当前版本：{fields['Version']}",
+            f"- 更新时间：{update}",
+            f"- 开发人员：{fields.get('Maintainer', '-')}",
+            "- 系统兼容：iOS16+ rootless",
+            f"- 插件大小：{size_kb}",
+            "- 支持语言：简体中文",
+            "### 更新日志",
+            f"**{fields['Version']}**",
+            f"- {note}",
+        ]
+        # 首行直接跟在 "Description: " 后，后续行加一个空格作续行
+        return "\n ".join(lines)
+
     for f in entries:
         f["SileoDepiction"] = f"{origin}depictions/{f['Package']}.json"
+        f["Description"] = rich_description(f)
 
     def table_row(left, right):
         """一行两列，每格「标题 / 值」上下排列，节奏固定。"""
