@@ -1,6 +1,5 @@
 {
     "class": "DepictionTabView",
-    "headerImage": "https://wsgshaha.github.io/repo/icons/com.wsgshaha.Penicillin.png?v=2",
     "tabs": [
         {
             "class": "DepictionStackView",

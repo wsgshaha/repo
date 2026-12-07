@@ -367,9 +367,10 @@ def main():
         ]
         depiction = {
             "class": "DepictionTabView",
-            # headerImage：Sileo parseNativeDepiction 会加载它作详情页顶部大图。
-            # 同时写图标 URL，即使列表 Icon 被缓存，详情里也能看到图标。
-            "headerImage": top.get("Icon", ""),
+            # 不放 headerImage：插件 icon 是 87x87 小方图，拉成 200pt 顶部横幅会糊。
+            # 用户要求顶部恢复 Sileo 默认（不加载自定义大图），源名称行由 footer 的
+            # sourceRepo 单独渲染，与本字段无关。
+            # 注意：Packages 的 Icon 字段保留，用于列表/详情的小扳手位置。
             "tabs": [
                 {"class": "DepictionStackView", "tabname": "Details", "views": details},
                 {"class": "DepictionStackView", "tabname": "Changelog", "views": changelog},
