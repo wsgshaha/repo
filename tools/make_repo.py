@@ -319,7 +319,7 @@ def main():
             "class": "DepictionStackView",
             "views": [
                 {"class": "DepictionSubheaderView", "title": title,
-                 "useBottomMargin": False},
+                 "useBottomMargin": False, "useBoldText": True},
                 {"class": "DepictionMarkdownView", "markdown": val,
                  "useSpacing": False},
             ],
@@ -329,34 +329,37 @@ def main():
 
     for pkg, top in latest.items():
         desc = top.get("Description", "").replace("\n  ", "\n").strip()
-        # 支持系统：从 Depends 的 firmware (>= x) 提取
-        m = re.search(r"firmware\s*\(>=\s*([\d.]+)", top.get("Depends", ""))
-        ios = ("iOS " + m.group(1) + "+") if m else "iOS 16.0+"
         kb_size = f"{int(top['Size']) / 1024:.1f} KB"
         date = updated.get(pkg, "-")
         author = top.get("Maintainer", "-")
 
+        # Divergence: HeaderView 固定 22pt bold 太大；SubheaderView 14pt 更合适。
+        section = lambda title: {"class": "DepictionSubheaderView", "title": title,
+                                 "useBoldText": True}
         details = [
-            {"class": "DepictionHeaderView", "title": "插件功能说明 (Description)"},
+            section("插件功能说明 (Description)"),
             {"class": "DepictionMarkdownView", "markdown": desc, "useSpacing": True},
             {"class": "DepictionSeparatorView"},
-            {"class": "DepictionHeaderView", "title": "版本详细说明 (Details)"},
+            section("版本详细说明 (Details)"),
             table_row(("当前版本 (Version)", top["Version"]),
                       ("更新时间 (Updated)", date)),
             table_row(("开发人员 (Developer)", author),
-                      ("系统兼容 (iOS Version)", ios)),
+                      ("系统兼容 (iOS Version)", "iOS16+ rootless")),
             table_row(("插件大小 (Tweak size)", kb_size),
                       ("支持语言 (Language)", "简体中文")),
         ]
-        # 更新日志只留最新版一行 + 一句说明
+        # 更新日志：版本号加粗（markdown **），说明前加短横线
         note = notes.get(pkg) or default_note
         changelog = [
-            {"class": "DepictionHeaderView", "title": "更新日志 (Changelog)"},
+            section("更新日志 (Changelog)"),
             {"class": "DepictionMarkdownView",
-             "markdown": f"{top['Version']}\n{note}", "useSpacing": True},
+             "markdown": f"**{top['Version']}**\n- {note}", "useSpacing": True},
         ]
         depiction = {
             "class": "DepictionTabView",
+            # headerImage：Sileo parseNativeDepiction 会加载它作详情页顶部大图。
+            # 同时写图标 URL，即使列表 Icon 被缓存，详情里也能看到图标。
+            "headerImage": top.get("Icon", ""),
             "tabs": [
                 {"class": "DepictionStackView", "tabname": "Details", "views": details},
                 {"class": "DepictionStackView", "tabname": "Changelog", "views": changelog},

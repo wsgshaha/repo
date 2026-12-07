@@ -1,13 +1,15 @@
 {
     "class": "DepictionTabView",
+    "headerImage": "https://wsgshaha.github.io/repo/icons/com.wsgshaha.Penicillin.png",
     "tabs": [
         {
             "class": "DepictionStackView",
             "tabname": "Details",
             "views": [
                 {
-                    "class": "DepictionHeaderView",
-                    "title": "插件功能说明 (Description)"
+                    "class": "DepictionSubheaderView",
+                    "title": "插件功能说明 (Description)",
+                    "useBoldText": true
                 },
                 {
                     "class": "DepictionMarkdownView",
@@ -18,8 +20,9 @@
                     "class": "DepictionSeparatorView"
                 },
                 {
-                    "class": "DepictionHeaderView",
-                    "title": "版本详细说明 (Details)"
+                    "class": "DepictionSubheaderView",
+                    "title": "版本详细说明 (Details)",
+                    "useBoldText": true
                 },
                 {
                     "class": "DepictionStackView",
@@ -31,7 +34,8 @@
                                 {
                                     "class": "DepictionSubheaderView",
                                     "title": "当前版本 (Version)",
-                                    "useBottomMargin": false
+                                    "useBottomMargin": false,
+                                    "useBoldText": true
                                 },
                                 {
                                     "class": "DepictionMarkdownView",
@@ -46,7 +50,8 @@
                                 {
                                     "class": "DepictionSubheaderView",
                                     "title": "更新时间 (Updated)",
-                                    "useBottomMargin": false
+                                    "useBottomMargin": false,
+                                    "useBoldText": true
                                 },
                                 {
                                     "class": "DepictionMarkdownView",
@@ -67,7 +72,8 @@
                                 {
                                     "class": "DepictionSubheaderView",
                                     "title": "开发人员 (Developer)",
-                                    "useBottomMargin": false
+                                    "useBottomMargin": false,
+                                    "useBoldText": true
                                 },
                                 {
                                     "class": "DepictionMarkdownView",
@@ -82,11 +88,12 @@
                                 {
                                     "class": "DepictionSubheaderView",
                                     "title": "系统兼容 (iOS Version)",
-                                    "useBottomMargin": false
+                                    "useBottomMargin": false,
+                                    "useBoldText": true
                                 },
                                 {
                                     "class": "DepictionMarkdownView",
-                                    "markdown": "iOS 16.0+",
+                                    "markdown": "iOS16+ rootless",
                                     "useSpacing": false
                                 }
                             ]
@@ -103,7 +110,8 @@
                                 {
                                     "class": "DepictionSubheaderView",
                                     "title": "插件大小 (Tweak size)",
-                                    "useBottomMargin": false
+                                    "useBottomMargin": false,
+                                    "useBoldText": true
                                 },
                                 {
                                     "class": "DepictionMarkdownView",
@@ -118,7 +126,8 @@
                                 {
                                     "class": "DepictionSubheaderView",
                                     "title": "支持语言 (Language)",
-                                    "useBottomMargin": false
+                                    "useBottomMargin": false,
+                                    "useBoldText": true
                                 },
                                 {
                                     "class": "DepictionMarkdownView",
@@ -136,12 +145,13 @@
             "tabname": "Changelog",
             "views": [
                 {
-                    "class": "DepictionHeaderView",
-                    "title": "更新日志 (Changelog)"
+                    "class": "DepictionSubheaderView",
+                    "title": "更新日志 (Changelog)",
+                    "useBoldText": true
                 },
                 {
                     "class": "DepictionMarkdownView",
-                    "markdown": "2.0.13\n提升越狱检测屏蔽稳定性",
+                    "markdown": "**2.0.13**\n- 提升越狱检测屏蔽稳定性",
                     "useSpacing": true
                 }
             ]

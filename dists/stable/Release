@@ -6,7 +6,7 @@ Codename: ios
 Architectures: iphoneos-arm64
 Components: main
 Description: Penicillin and HomeBarCustom tweaks for rootless jailbreaks
-Date: Mon, 07 Dec 2026 02:46:18 +0000
+Date: Mon, 07 Dec 2026 03:18:24 +0000
 MD5Sum:
  8aca041f66579824405f4967d3bc9a1c             3566 main/binary-iphoneos-arm64/Packages
  4484fb43095103382c5ada5a12d6f0cf             1223 main/binary-iphoneos-arm64/Packages.gz
