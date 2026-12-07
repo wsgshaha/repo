@@ -251,12 +251,14 @@ def main():
         fields["SHA1"] = sha1
         fields["SHA256"] = sha256
         fields.setdefault("Priority", "optional")
-        # 抽 deb 内图标到 icons/<包名>.png，Sileo 列表与详情页顶部会显示
+        # 抽 deb 内图标到 icons/<包名>.png，Sileo 列表与详情页顶部会显示。
+        # 必须写绝对 URL：Sileo 的 package.icon = URL(string: dictionary["icon"])，
+        # 相对路径 URL(string:) 返回 nil → 显示默认扳手图标。
         icon = extract_icon(path)
         if icon:
             with open(os.path.join(icons_dir, f"{fields['Package']}.png"), "wb") as fp:
                 fp.write(icon)
-            fields["Icon"] = f"./icons/{fields['Package']}.png"
+            fields["Icon"] = f"{cfg.get('origin', '').rstrip('/')}/icons/{fields['Package']}.png"
         entries.append(fields)
 
     if errors:
