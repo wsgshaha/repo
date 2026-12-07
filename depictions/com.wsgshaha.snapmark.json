@@ -7,40 +7,16 @@
             "views": [
                 {
                     "class": "DepictionMarkdownView",
-                    "markdown": "给系统原生相机添加水印信息功能",
+                    "markdown": "版本号：2.9.0\n支持系统：iOS 16.0+\nDepends：Rootless\nMaintainer：wsgshaha",
                     "useSpacing": true
                 },
                 {
                     "class": "DepictionSeparatorView"
                 },
                 {
-                    "class": "DepictionTableTextView",
-                    "title": "Version",
-                    "text": "2.9.0"
-                },
-                {
-                    "class": "DepictionTableTextView",
-                    "title": "Architecture",
-                    "text": "iphoneos-arm64"
-                },
-                {
-                    "class": "DepictionTableTextView",
-                    "title": "Depends",
-                    "text": "mobilesubstrate, preferenceloader, firmware (>= 16.0)"
-                },
-                {
-                    "class": "DepictionTableTextView",
-                    "title": "Maintainer",
-                    "text": "wsgshaha"
-                },
-                {
-                    "class": "DepictionSpacerView",
-                    "spacing": 8
-                },
-                {
-                    "class": "DepictionSubheaderView",
-                    "title": "com.wsgshaha.snapmark",
-                    "alignment": 1
+                    "class": "DepictionMarkdownView",
+                    "markdown": "给系统原生相机添加水印信息功能",
+                    "useSpacing": true
                 }
             ]
         },
@@ -50,7 +26,7 @@
             "views": [
                 {
                     "class": "DepictionMarkdownView",
-                    "markdown": "### 2.9.0\n### 2.8.0\n\n- SnapMark 更新至 2.9.0（`com.wsgshaha.snapmark`）：给系统原生相机添加水印信息功能。\n- 新增 SnapMark 2.7.0（`com.wsgshaha.snapmark`）：给原生相机添加水印信息，依赖 mobilesubstrate / preferenceloader / firmware >= 16.0。",
+                    "markdown": "2.9.0\n优化水印功能，修复已知问题",
                     "useSpacing": true
                 }
             ]

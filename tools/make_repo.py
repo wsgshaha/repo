@@ -16,6 +16,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import sys
 import tarfile
 import time
@@ -240,50 +241,45 @@ def main():
     origin = cfg.get("origin", "").rstrip("/") + "/"
     dep_dir = os.path.join(ROOT, "depictions")
     os.makedirs(dep_dir, exist_ok=True)
-    # 按包名聚合所有版本；详情用「最新版本」（Sileo 也会解析到最新版），
-    # 更新日志列全部版本。entries 已按包名 + 版本降序排好。
-    versions = {}
+    # entries 已按包名 + 版本降序排好，第一个就是该包最新版本。
+    # 详情与更新日志都只取最新版本：Sileo 本身也只解析到最新版。
     latest = {}
     for f in entries:
-        pkg = f["Package"]
-        versions.setdefault(pkg, []).append(f["Version"])
-        latest.setdefault(pkg, f)
+        latest.setdefault(f["Package"], f)
 
-    # CHANGELOG.md 里带包名的行，作为该包更新日志的说明文字
+    # 简短更新说明：release_notes.json 可按包名覆盖，缺省写「解决了一些已知问题」
+    notes_path = os.path.join(ROOT, "release_notes.json")
     notes = {}
-    ch_path = os.path.join(ROOT, "CHANGELOG.md")
-    if os.path.isfile(ch_path):
-        with open(ch_path, encoding="utf-8") as fp:
-            for line in fp:
-                if not line.startswith("- "):
-                    continue
-                for pkg in versions:
-                    if f"`{pkg}`" in line:
-                        notes.setdefault(pkg, []).append(line[2:].strip())
+    if os.path.isfile(notes_path):
+        with open(notes_path, encoding="utf-8") as fp:
+            notes = json.load(fp)
+    default_note = "解决了一些已知问题"
 
-    from functools import cmp_to_key
     for f in entries:
         f["SileoDepiction"] = f"{origin}depictions/{f['Package']}.json"
 
     for pkg, top in latest.items():
         desc = top.get("Description", "").replace("\n  ", "\n").strip()
+        # 支持系统：从 Depends 的 firmware (>= x) 提取，形如「iOS 16.0+」
+        m = re.search(r"firmware\s*\(>=\s*([\d.]+)", top.get("Depends", ""))
+        ios = ("iOS " + m.group(1) + "+") if m else "Rootless"
+        # Depends 一律写成 Rootless，不罗列底层依赖
         details = [
-            {"class": "DepictionMarkdownView", "markdown": desc, "useSpacing": True},
+            {"class": "DepictionMarkdownView",
+             "markdown": "\n".join([
+                 f"版本号：{top['Version']}",
+                 f"支持系统：{ios}",
+                 "Depends：Rootless",
+                 f"Maintainer：{top.get('Maintainer', '-')}",
+             ]),
+             "useSpacing": True},
             {"class": "DepictionSeparatorView"},
-            {"class": "DepictionTableTextView", "title": "Version", "text": top["Version"]},
-            {"class": "DepictionTableTextView", "title": "Architecture", "text": top["Architecture"]},
-            {"class": "DepictionTableTextView", "title": "Depends", "text": top.get("Depends", "-")},
-            {"class": "DepictionTableTextView", "title": "Maintainer", "text": top.get("Maintainer", "-")},
-            {"class": "DepictionSpacerView", "spacing": 8},
-            {"class": "DepictionSubheaderView", "title": pkg, "alignment": 1},
+            {"class": "DepictionMarkdownView", "markdown": desc, "useSpacing": True},
         ]
-        vs = sorted(set(versions[pkg]), key=cmp_to_key(lambda a, b: dpkg_compare(b, a)))
-        parts = [f"### {v}" for v in vs]
-        if notes.get(pkg):
-            parts.append("")
-            parts += [f"- {n}" for n in notes[pkg]]
+        # 更新日志只留最新版一行 + 一句说明
+        note = notes.get(pkg) or default_note
         changelog = [{"class": "DepictionMarkdownView",
-                      "markdown": "\n".join(parts), "useSpacing": True}]
+                      "markdown": f"{top['Version']}\n{note}", "useSpacing": True}]
         depiction = {
             "class": "DepictionTabView",
             "tabs": [

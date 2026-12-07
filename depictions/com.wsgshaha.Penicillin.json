@@ -7,40 +7,16 @@
             "views": [
                 {
                     "class": "DepictionMarkdownView",
-                    "markdown": "一款强大的屏蔽越狱检测工具\n 本插件仅供学习之用，安装后请于24小时内删除，一切法律责任与本插件和作者无关",
+                    "markdown": "版本号：2.0.13\n支持系统：iOS 16.0+\nDepends：Rootless\nMaintainer：wsgshaha",
                     "useSpacing": true
                 },
                 {
                     "class": "DepictionSeparatorView"
                 },
                 {
-                    "class": "DepictionTableTextView",
-                    "title": "Version",
-                    "text": "2.0.13"
-                },
-                {
-                    "class": "DepictionTableTextView",
-                    "title": "Architecture",
-                    "text": "iphoneos-arm64"
-                },
-                {
-                    "class": "DepictionTableTextView",
-                    "title": "Depends",
-                    "text": "mobilesubstrate, preferenceloader, firmware (>= 16.0)"
-                },
-                {
-                    "class": "DepictionTableTextView",
-                    "title": "Maintainer",
-                    "text": "wsgshaha"
-                },
-                {
-                    "class": "DepictionSpacerView",
-                    "spacing": 8
-                },
-                {
-                    "class": "DepictionSubheaderView",
-                    "title": "com.wsgshaha.Penicillin",
-                    "alignment": 1
+                    "class": "DepictionMarkdownView",
+                    "markdown": "一款强大的屏蔽越狱检测工具\n 本插件仅供学习之用，安装后请于24小时内删除，一切法律责任与本插件和作者无关",
+                    "useSpacing": true
                 }
             ]
         },
@@ -50,7 +26,7 @@
             "views": [
                 {
                     "class": "DepictionMarkdownView",
-                    "markdown": "### 2.0.13\n### 2.0.11\n\n- Penicillin 升级至 2.0.13（`com.wsgshaha.Penicillin`）；2.0.11 仍保留在源中，可按需降级。",
+                    "markdown": "2.0.13\n提升越狱检测屏蔽稳定性",
                     "useSpacing": true
                 }
             ]

@@ -8,6 +8,7 @@ on:
       - "repo.json"
       - "tools/**"
       - "CHANGELOG.md"
+      - "release_notes.json"
   workflow_dispatch:
 
 permissions:
