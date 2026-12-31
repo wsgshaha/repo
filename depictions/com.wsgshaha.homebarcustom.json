@@ -37,7 +37,7 @@
                                 },
                                 {
                                     "class": "DepictionMarkdownView",
-                                    "markdown": "1.4.0",
+                                    "markdown": "1.4.2",
                                     "useSpacing": false,
                                     "useMargins": true
                                 }
@@ -113,7 +113,7 @@
                                 },
                                 {
                                     "class": "DepictionMarkdownView",
-                                    "markdown": "38.1 KB",
+                                    "markdown": "38.6 KB",
                                     "useSpacing": false,
                                     "useMargins": true
                                 }
@@ -145,7 +145,7 @@
             "views": [
                 {
                     "class": "DepictionMarkdownView",
-                    "markdown": "**1.4.0**\n- 解决了一些已知问题",
+                    "markdown": "**1.4.2**\n- 解决了一些已知问题",
                     "useSpacing": true
                 }
             ]

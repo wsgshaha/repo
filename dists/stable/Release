@@ -6,16 +6,16 @@ Codename: ios
 Architectures: iphoneos-arm64
 Components: main
 Description: Tweaks for rootless jailbreaks
-Date: Mon, 07 Dec 2026 06:50:58 +0000
+Date: Thu, 31 Dec 2026 06:49:21 +0000
 MD5Sum:
- 0489f61c80541f3443ecbf9d18ca4fde             5012 main/binary-iphoneos-arm64/Packages
- d65523af1c613aa32f3b44b3b8c73118             1542 main/binary-iphoneos-arm64/Packages.gz
- cd5380a415fc08ab3d24441801ce7825             1809 main/binary-iphoneos-arm64/Packages.bz2
+ 5a30d51983c765004ea55d4b935f74a3             5972 main/binary-iphoneos-arm64/Packages
+ d31395e6a3d7a30b65e0e30d39edd054             1661 main/binary-iphoneos-arm64/Packages.gz
+ 503a1108850ac0e8e44ed73a0e0eeddf             1914 main/binary-iphoneos-arm64/Packages.bz2
 SHA1:
- b655edf7c94cb40f53e8b9eef6517295d6467a03             5012 main/binary-iphoneos-arm64/Packages
- 9dbecb59c461a57be515496a9d6cb687e8c7249f             1542 main/binary-iphoneos-arm64/Packages.gz
- fd43f48d5448858bb64766f91ba17c6a62866fdf             1809 main/binary-iphoneos-arm64/Packages.bz2
+ 8a04bf831433d939bcf278698f227f984284ae71             5972 main/binary-iphoneos-arm64/Packages
+ 17a7cd8508546121cc26ac1fe8031c32eeaee473             1661 main/binary-iphoneos-arm64/Packages.gz
+ 2780138c4f445f92810b04c0198f418e21d509b7             1914 main/binary-iphoneos-arm64/Packages.bz2
 SHA256:
- a32641dea04a873b31cb123d518380dcbad46815f27eceb9e1f7a5185a57ad3c             5012 main/binary-iphoneos-arm64/Packages
- 8600b5ddabbb44b6feb873298e47380e0587f892c9b5f8d08814d3ab60050aba             1542 main/binary-iphoneos-arm64/Packages.gz
- 710df514bb68be80ce3e3ebfebb659e0d5be5c258fbe8b0fb131a0851708cc74             1809 main/binary-iphoneos-arm64/Packages.bz2
+ 0d03b812725e86e265a9892063c8ed3bb2365e81f70d319fdc98ae5ac38dee5d             5972 main/binary-iphoneos-arm64/Packages
+ 87f6f8f63b9061145985c28f7f63f336eab962fc4f0b26ad3048ba617e97b428             1661 main/binary-iphoneos-arm64/Packages.gz
+ cd555375cb13ea4bcbf135e59d273967aa9150ed9232e85651cd6c725ec1e5ab             1914 main/binary-iphoneos-arm64/Packages.bz2

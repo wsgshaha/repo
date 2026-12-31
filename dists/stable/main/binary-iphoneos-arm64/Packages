@@ -1,4 +1,33 @@
 Package: com.wsgshaha.homebarcustom
+Version: 1.4.2
+Architecture: iphoneos-arm64
+Priority: optional
+Section: Tweaks
+Depends: mobilesubstrate, preferenceloader, firmware (>= 16.0)
+Maintainer: wsgshaha
+Author: wsgshaha
+Name: HomeBarCustom
+Filename: ./debs/HomeBarCustom-arm64e-1.4.2.deb
+Size: 39532
+MD5sum: 9330525cfad93b1734adec998a57b7fe
+SHA1: c4fbcea0176c2c62ca5004a1cffea2f560cdc80f
+SHA256: 572fef8160dde05bb05499d5641e997758434103f975e83cd999d64bfc975824
+Description: ### 插件功能说明
+ Custom HomeBar width, height, color, and opacity
+ ### 版本详细说明
+ - 当前版本：1.4.2
+ - 更新时间：-
+ - 开发人员：wsgshaha
+ - 系统兼容：iOS16+ rootless
+ - 插件大小：38.6 KB
+ - 支持语言：简体中文
+ ### 更新日志
+ **1.4.2**
+ - 解决了一些已知问题
+Icon: https://wsgshaha.github.io/repo/icons/com.wsgshaha.homebarcustom.png?v=2
+SileoDepiction: https://wsgshaha.github.io/repo/depictions/com.wsgshaha.homebarcustom.json
+
+Package: com.wsgshaha.homebarcustom
 Version: 1.4.0
 Architecture: iphoneos-arm64
 Priority: optional
@@ -37,10 +66,10 @@ Maintainer: wsgshaha
 Author: wsgshaha
 Name: Penicillin
 Filename: ./debs/Penicillin-2.0.13.deb
-Size: 249600
-MD5sum: 4f22fb9e8bf9014dcea876d68f13199c
-SHA1: d90c057cf55559d10b3b7d593f53f1de0110b2a1
-SHA256: ea8101ce753efdaad74005d530ebd17d41de4730400f11cdd6918e731605877d
+Size: 256104
+MD5sum: ec849ebcde0476c30fa826ed06c291a3
+SHA1: 99c201edc8dc367841a96d216805c655fc680618
+SHA256: fec8c839199905d5d1f798f091f471fc41c6f48222f4b7fc991437b0dd388869
 Description: ### 插件功能说明
  一款强大的屏蔽越狱检测工具
 本插件仅供学习之用，安装后请于24小时内删除，一切法律责任与本插件和作者无关
@@ -49,7 +78,7 @@ Description: ### 插件功能说明
  - 更新时间：2026-12-04
  - 开发人员：wsgshaha
  - 系统兼容：iOS16+ rootless
- - 插件大小：243.8 KB
+ - 插件大小：250.1 KB
  - 支持语言：简体中文
  ### 更新日志
  **2.0.13**
