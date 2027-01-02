@@ -3,84 +3,195 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>wsgshaha 的源</title>
+<meta name="color-scheme" content="light dark">
+<title>wsgshaha Repo</title>
 <style>
   :root{
-    --bg:#f6f8fa; --card:#fff; --text:#12212b; --muted:#5d7280;
-    --line:#e3e9ef; --accent:#0a7c8c; --accent-soft:#e6f4f6;
+    --bg:#f5f7fa; --card:#fff; --text:#13212c; --text-soft:#425564; --muted:#63798a;
+    --line:#e3e9ef; --accent:#0a7c8c; --accent-ink:#0a6470; --accent-soft:#e6f3f5;
+    --btn-fg:#fff; --chip:#eef3f6;
+    --shadow:0 1px 2px rgba(16,40,60,.04), 0 10px 28px rgba(16,40,60,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1117; --card:#161b22; --text:#e6edf3; --text-soft:#b9c5d1; --muted:#8b98a5;
+      --line:#252c35; --accent:#3ec3d4; --accent-ink:#8adbe6; --accent-soft:rgba(62,195,212,.13);
+      --btn-fg:#04222a; --chip:#1c232c;
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px rgba(0,0,0,.35);
+    }
   }
   *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
   body{
     margin:0; background:var(--bg); color:var(--text);
-    font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font:15px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:720px; margin:0 auto; padding:48px 20px 72px}
-  header{display:flex; align-items:center; gap:18px; margin-bottom:28px}
-  header img{width:76px; height:76px; border-radius:18px; flex:none;
-    box-shadow:0 6px 20px rgba(10,60,80,.18)}
-  h1{font-size:22px; margin:0 0 4px; letter-spacing:.2px}
-  .sub{color:var(--muted); font-size:13.5px}
-  .add{
-    background:var(--card); border:1px solid var(--line); border-radius:14px;
-    padding:16px 18px; margin-bottom:30px;
+  .wrap{max-width:720px; margin:0 auto; padding:44px 18px 56px}
+  .hero{text-align:center}
+  .logo{width:76px; height:76px; border-radius:20px; display:block; margin:0 auto;
+    box-shadow:0 8px 24px rgba(10,60,80,.18)}
+  .hero h1{font-size:22px; font-weight:700; letter-spacing:.2px; margin:14px 0 4px}
+  .hero p{margin:0; font-size:13.5px; color:var(--muted)}
+
+  .card{background:var(--card); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow)}
+  .add{margin-top:26px; padding:14px}
+  .urlrow{display:flex; gap:8px; flex-wrap:wrap}
+  .urlrow code{
+    flex:1 1 260px; min-width:0; overflow-x:auto; white-space:nowrap;
+    font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    background:var(--accent-soft); color:var(--accent-ink);
+    padding:10px 12px; border-radius:10px; scrollbar-width:none;
   }
-  .add .label{font-size:12px; color:var(--muted); letter-spacing:.4px;
-    text-transform:uppercase; margin-bottom:8px}
-  .urlrow{display:flex; gap:10px; align-items:center}
-  code{
-    flex:1; font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;
-    background:var(--accent-soft); color:#0a5f6c; padding:10px 12px;
-    border-radius:9px; overflow-x:auto; white-space:nowrap;
+  .urlrow code::-webkit-scrollbar{display:none}
+  .btn{
+    appearance:none; display:inline-flex; align-items:center; justify-content:center;
+    padding:10px 14px; border-radius:10px; border:1px solid var(--line);
+    background:var(--card); color:var(--text); font:600 13px/1.4 inherit; font-family:inherit;
+    text-decoration:none; cursor:pointer; white-space:nowrap; flex:none;
+    transition:filter .15s ease, border-color .15s ease, background .15s ease;
   }
-  button{
-    border:0; background:var(--accent); color:#fff; font-size:13px; font-weight:600;
-    padding:10px 16px; border-radius:9px; cursor:pointer; flex:none;
+  .btn:hover{filter:brightness(.97)}
+  @media (prefers-color-scheme: dark){ .btn:hover{filter:brightness(1.15)} }
+  .btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:var(--btn-fg)}
+  .btn:active{transform:translateY(.5px)}
+  .hint{margin:10px 2px 0; font-size:12.5px; line-height:1.55; color:var(--muted)}
+
+  .toolbar{display:flex; align-items:center; gap:12px; margin:26px 0 12px}
+  .search{position:relative; flex:1; min-width:0}
+  .search svg{position:absolute; left:12px; top:50%; transform:translateY(-50%);
+    width:16px; height:16px; color:var(--muted); pointer-events:none}
+  .search input{
+    width:100%; appearance:none; -webkit-appearance:none;
+    padding:10px 36px 10px 36px; border-radius:12px; border:1px solid var(--line);
+    background:var(--card); color:var(--text); font:14px/1.5 inherit; font-family:inherit;
+    outline:none; transition:border-color .15s ease, box-shadow .15s ease;
   }
-  button:hover{background:#086a78}
-  .hint{color:var(--muted); font-size:12.5px; margin-top:10px}
-  h2{font-size:13px; color:var(--muted); font-weight:600; letter-spacing:.4px;
-    text-transform:uppercase; margin:0 0 12px}
-  .pkg{
-    background:var(--card); border:1px solid var(--line); border-radius:14px;
-    padding:16px 18px; margin-bottom:10px;
+  .search input::placeholder{color:var(--muted)}
+  .search input::-webkit-search-cancel-button{display:none}
+  .search input:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+  .clear{
+    position:absolute; right:7px; top:50%; transform:translateY(-50%);
+    width:24px; height:24px; border:0; border-radius:50%; cursor:pointer;
+    background:var(--chip); color:var(--muted); font-size:15px; line-height:1;
+    display:flex; align-items:center; justify-content:center;
   }
-  .pkg .top{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
-  .pkg .name{font-weight:600; font-size:15.5px}
-  .pkg .ver{font:12px ui-monospace,monospace; color:var(--accent);
-    background:var(--accent-soft); padding:2px 7px; border-radius:6px}
-  .pkg .id{color:var(--muted); font-size:12px; margin-left:auto;
-    font-family:ui-monospace,monospace}
-  .pkg p{margin:8px 0 0; color:#3d4f5c; font-size:13.5px; white-space:pre-line}
-  footer{margin-top:36px; color:var(--muted); font-size:12.5px; text-align:center}
+  .clear[hidden]{display:none}
+  .count{font-size:12.5px; color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums}
+
+  .list{display:flex; flex-direction:column; gap:10px}
+  .pkg{overflow:hidden; transition:border-color .15s ease}
+  .pkg.open{border-color:var(--accent)}
+  .pkg-head{
+    appearance:none; display:flex; align-items:center; gap:14px; width:100%;
+    padding:14px 16px; border:0; background:transparent; color:inherit;
+    font-family:inherit; text-align:left; cursor:pointer;
+  }
+  .pkg-head:focus-visible{outline:2px solid var(--accent); outline-offset:-2px; border-radius:16px}
+  .icon-wrap{position:relative; width:48px; height:48px; flex:none}
+  .icon-letter{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    border-radius:12px; background:var(--accent-soft); color:var(--accent-ink);
+    font-weight:700; font-size:19px;
+  }
+  .pkg-icon{
+    position:absolute; inset:0; width:100%; height:100%; border-radius:12px;
+    object-fit:cover; background:var(--chip); box-shadow:0 1px 3px rgba(0,0,0,.14);
+  }
+  .pkg-main{flex:1; min-width:0; display:block}
+  .pkg-title{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .name{font-weight:600; font-size:15.5px}
+  .ver{
+    font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    color:var(--accent-ink); background:var(--accent-soft); padding:2px 7px; border-radius:6px;
+  }
+  .pkg-desc{
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+    margin-top:4px; font-size:13.5px; line-height:1.5; color:var(--text-soft); white-space:pre-line;
+  }
+  .pkg-sub{display:block; margin-top:6px; font-size:12px; color:var(--muted)}
+  .chev{width:18px; height:18px; flex:none; color:var(--muted); transition:transform .2s ease, color .2s ease}
+  .pkg.open .chev{transform:rotate(180deg); color:var(--accent)}
+
+  .pkg-body{padding:14px 16px 16px; border-top:1px solid var(--line)}
+  .pkg-body[hidden]{display:none}
+  .fields{display:grid; grid-template-columns:1fr 1fr; gap:12px 18px; margin:0}
+  .fields > div{min-width:0}
+  .fields .wide{grid-column:1 / -1}
+  .fields dt{font-size:12px; color:var(--muted); margin-bottom:2px}
+  .fields dd{margin:0; font-size:13.5px; word-break:break-word}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12.5px}
+  .block{margin-top:16px}
+  .block h3{font-size:12px; font-weight:600; color:var(--muted); letter-spacing:.3px; margin:0 0 6px}
+  .block p{margin:0; font-size:13.5px; line-height:1.55; color:var(--text-soft)}
+  .block p strong{color:var(--text)}
+  .history{list-style:none; margin:0; padding:0}
+  .history li{display:flex; justify-content:space-between; gap:12px; padding:7px 0; font-size:13px}
+  .history li + li{border-top:1px solid var(--line)}
+  .h-ver{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12.5px}
+  .h-size{color:var(--muted); font-size:12px}
+
+  .empty{padding:28px 16px; text-align:center; color:var(--muted); font-size:13.5px;
+    border:1px dashed var(--line); border-radius:16px}
+  footer{margin-top:34px; text-align:center; color:var(--muted); font-size:12px; line-height:1.7}
+  @media (max-width:520px){
+    .wrap{padding:32px 14px 48px}
+    .logo{width:68px; height:68px; border-radius:18px}
+    .hero h1{font-size:20px}
+    .urlrow code{flex-basis:100%}
+    .urlrow .btn{flex:1}
+    .pkg-head{padding:13px 14px; gap:12px}
+    .pkg-body{padding:12px 14px 14px}
+    .fields{grid-template-columns:1fr 1fr; gap:10px 14px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <img src="CydiaIcon.png" alt="repo icon">
-    <div>
-      <h1 id="repo-label">越狱软件源</h1>
-      <div class="sub" id="repo-desc">Sileo / Zebra / Cydia</div>
-    </div>
+<main class="wrap">
+  <header class="hero">
+    <img class="logo" src="CydiaIcon.png" alt="">
+    <h1 id="repo-label">wsgshaha Repo</h1>
+    <p id="repo-desc">Tweaks for rootless jailbreaks</p>
   </header>
 
-  <div class="add">
-    <div class="label">添加源</div>
+  <section class="card add" aria-label="添加源">
     <div class="urlrow">
-      <code id="repo-url">https://example.github.io/repo/</code>
-      <button id="copy">复制</button>
+      <code id="repo-url">https://wsgshaha.github.io/repo/</code>
+      <a class="btn primary" id="open-sileo" href="#">在 Sileo 中打开</a>
+      <button class="btn" id="copy" type="button">复制</button>
     </div>
-    <div class="hint">Sileo → 源 → 右上角 + → 粘贴地址。仅支持 rootless（Dopamine / palera1n rootless）。</div>
+    <p class="hint">点「在 Sileo 中打开」会自动预填源地址；也可在 Sileo → 源 → 右上角 + 手动粘贴。仅支持 rootless（Dopamine / palera1n rootless）。</p>
+  </section>
+
+  <div class="toolbar">
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+      </svg>
+      <input id="q" type="search" placeholder="搜索插件名称、包 ID 或简介" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="搜索插件">
+      <button class="clear" id="clear" type="button" aria-label="清空搜索" hidden>×</button>
+    </label>
+    <span class="count" id="count" aria-live="polite"></span>
   </div>
 
-  <h2>软件包 <span id="count"></span></h2>
-  <div id="list"></div>
+  <section class="list" id="list" aria-label="插件列表"></section>
 
-  <footer>索引由 GitHub Actions 自动构建</footer>
-</div>
+  <footer>索引由 GitHub Actions 自动构建<span id="built"></span></footer>
+</main>
 
 <script>
-const repoUrl = location.origin + location.pathname.replace(/index\.html$/, '');
+const repoUrl = (() => {
+  const base = location.href.split(/[?#]/)[0].replace(/index\.html$/, '');
+  return base.endsWith('/') ? base : base + '/';
+})();
+
+function esc(s){
+  return (s || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
 
 function parsePackages(text){
   const out = [];
@@ -99,49 +210,165 @@ function parsePackages(text){
   return out;
 }
 
-function esc(s){
-  return (s || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// 从 Description 富文本中解析：描述段落 → - 字段：值 → **更新日志** → **版本** → - 说明
+function parseRich(raw){
+  const lines = (raw || '').split('\n');
+  const fields = {}; let desc = []; let i = 0; let note = ''; let clVer = '';
+  const isField = l => /^- (版本|更新时间|开发人员|系统兼容|大小)：/.test(l);
+  for (; i < lines.length && !isField(lines[i]) && lines[i] !== '**更新日志**'; i++) desc.push(lines[i]);
+  for (; i < lines.length && lines[i] !== '**更新日志**'; i++) {
+    const m = lines[i].match(/^- ([^：]+)：(.*)$/);
+    if (m) fields[m[1]] = m[2];
+  }
+  for (i++; i < lines.length; i++) {
+    const m = lines[i].match(/^\*\*(.+)\*\*$/);
+    if (m) { clVer = m[1]; continue; }
+    if (lines[i].startsWith('- ')) note = lines[i].slice(2).trim();
+  }
+  if (!Object.keys(fields).length && !note) desc = lines;
+  return {desc: desc.join('\n').trim(), fields, clVer, note};
 }
+
+function kb(bytes){
+  const n = parseInt(bytes, 10);
+  return isNaN(n) ? '-' : (n / 1024).toFixed(1) + ' KB';
+}
+
+const list = document.getElementById('list');
+const qInput = document.getElementById('q');
+const clearBtn = document.getElementById('clear');
+const countEl = document.getElementById('count');
+const state = {query: '', open: null, pkgs: []};
+
+function byUpdated(a, b){
+  const da = a.rich.fields['更新时间'] || '', db = b.rich.fields['更新时间'] || '';
+  if (da !== db) return db.localeCompare(da);
+  return (a.name || a.id).toLowerCase().localeCompare((b.name || b.id).toLowerCase());
+}
+
+function cardHtml(p){
+  const f = p.rich.fields;
+  const hist = p.history.map(v => `
+    <li><span class="h-ver">${esc(v.Version)}</span><span class="h-size">${esc(kb(v.Size))}</span></li>`).join('');
+  return `
+  <article class="pkg" data-pkg="${esc(p.id)}">
+    <button class="pkg-head" type="button" aria-expanded="false">
+      <span class="icon-wrap">
+        <span class="icon-letter">${esc((p.name || p.id).slice(0, 1).toUpperCase())}</span>
+        <img class="pkg-icon" src="${esc(repoUrl)}icons/${encodeURIComponent(p.id)}.png" alt="" loading="lazy" onerror="this.remove()">
+      </span>
+      <span class="pkg-main">
+        <span class="pkg-title"><span class="name">${esc(p.name)}</span><span class="ver">${esc(p.version)}</span></span>
+        <span class="pkg-desc">${esc(p.desc || '暂无简介')}</span>
+        <span class="pkg-sub">更新于 ${esc(f['更新时间'] || '-')}</span>
+      </span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="pkg-body" hidden>
+      <dl class="fields">
+        <div class="wide"><dt>包 ID</dt><dd class="mono">${esc(p.id)}</dd></div>
+        <div><dt>版本</dt><dd>${esc(p.version)}</dd></div>
+        <div><dt>更新时间</dt><dd>${esc(f['更新时间'] || '-')}</dd></div>
+        <div><dt>大小</dt><dd>${esc(f['大小'] || kb(p.size))}</dd></div>
+        <div><dt>开发人员</dt><dd>${esc(f['开发人员'] || '-')}</dd></div>
+        <div><dt>系统兼容</dt><dd>${esc(f['系统兼容'] || '-')}</dd></div>
+        <div class="wide"><dt>依赖</dt><dd>${esc(p.depends || '-')}</dd></div>
+      </dl>
+      <div class="block"><h3>更新日志</h3>
+        <p><strong>${esc(p.rich.clVer || p.version)}</strong>　${esc(p.rich.note || '暂无说明')}</p></div>
+      ${hist ? `<div class="block"><h3>历史版本</h3><ul class="history">${hist}</ul></div>` : ''}
+    </div>
+  </article>`;
+}
+
+function syncOpen(){
+  list.querySelectorAll('.pkg').forEach(card => {
+    const open = card.dataset.pkg === state.open;
+    card.classList.toggle('open', open);
+    card.querySelector('.pkg-head').setAttribute('aria-expanded', open ? 'true' : 'false');
+    card.querySelector('.pkg-body').hidden = !open;
+  });
+}
+
+function render(){
+  const q = state.query.trim().toLowerCase();
+  const shown = state.pkgs.filter(p =>
+    !q || [p.name, p.id, p.desc].some(s => (s || '').toLowerCase().includes(q)));
+  countEl.textContent = `${shown.length} / ${state.pkgs.length}`;
+  clearBtn.hidden = !q;
+  if (!shown.length) {
+    list.innerHTML = `<div class="empty">没有匹配「${esc(state.query.trim())}」的插件</div>`;
+    return;
+  }
+  list.innerHTML = shown.map(cardHtml).join('');
+  syncOpen();
+}
+
+list.addEventListener('click', ev => {
+  const head = ev.target.closest('.pkg-head');
+  if (!head) return;
+  const id = head.closest('.pkg').dataset.pkg;
+  state.open = state.open === id ? null : id;
+  syncOpen();
+});
+
+qInput.addEventListener('input', () => { state.query = qInput.value; render(); });
+clearBtn.addEventListener('click', () => { qInput.value = ''; state.query = ''; render(); qInput.focus(); });
 
 (async () => {
   document.getElementById('repo-url').textContent = repoUrl;
+  document.getElementById('open-sileo').href = 'sileo://source/' + repoUrl;
 
   try {
-    const rel = await fetch('Release', {cache:'no-store'}).then(r => r.text());
+    const rel = await fetch(repoUrl + 'Release', {cache: 'no-store'}).then(r => r.text());
     const m = rel.match(/^Label:\s*(.+)$/m);
     const d = rel.match(/^Description:\s*(.+)$/m);
-    if (m) { document.getElementById('repo-label').textContent = m[1].trim();
-             document.title = m[1].trim(); }
+    const dt = rel.match(/^Date:\s*(.+)$/m);
+    if (m) { document.getElementById('repo-label').textContent = m[1].trim(); document.title = m[1].trim(); }
     if (d) document.getElementById('repo-desc').textContent = d[1].trim();
+    if (dt) {
+      const t = new Date(dt[1].trim());
+      if (!isNaN(t)) document.getElementById('built').textContent = ' · 最近构建 ' + t.toISOString().slice(0, 10);
+    }
   } catch (e) {}
 
-  const list = document.getElementById('list');
   try {
-    const pkgs = parsePackages(await fetch('Packages', {cache:'no-store'}).then(r => r.text()));
-    document.getElementById('count').textContent = `(${pkgs.length})`;
-    list.innerHTML = pkgs.map(p => `
-      <div class="pkg">
-        <div class="top">
-          <span class="name">${esc(p.Name || p.Package)}</span>
-          <span class="ver">${esc(p.Version)}</span>
-          <span class="id">${esc(p.Architecture)}</span>
-        </div>
-        <p>${esc(p.Description)}</p>
-      </div>`).join('');
+    const entries = parsePackages(await fetch(repoUrl + 'Packages', {cache: 'no-store'}).then(r => r.text()));
+    const map = new Map();
+    for (const e of entries) {
+      const id = e.Package;
+      const rich = parseRich(e.Description);
+      if (!map.has(id)) {
+        map.set(id, {id, name: e.Name || id, version: e.Version, size: e.Size,
+          depends: e.Depends || '', desc: rich.desc, rich, history: []});
+      } else {
+        map.get(id).history.push(e);
+      }
+    }
+    state.pkgs = [...map.values()].sort(byUpdated);
+    render();
   } catch (e) {
-    list.innerHTML = '<div class="pkg">索引读取失败，请直接添加源地址。</div>';
+    countEl.textContent = '';
+    list.innerHTML = '<div class="empty">索引读取失败，请直接复制上方源地址手动添加。</div>';
   }
 })();
 
-document.getElementById('copy').addEventListener('click', async (ev) => {
-  const btn = ev.target;
+document.getElementById('copy').addEventListener('click', async ev => {
+  const btn = ev.currentTarget;
+  let ok = true;
   try {
-    await navigator.clipboard.writeText(repoUrl);
-    btn.textContent = '已复制';
+    if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(repoUrl);
+    else throw new Error('fallback');
   } catch (e) {
-    btn.textContent = '手动复制';
+    const ta = document.createElement('textarea');
+    ta.value = repoUrl; ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
+    document.body.appendChild(ta); ta.select();
+    try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
+    ta.remove();
   }
-  setTimeout(() => btn.textContent = '复制', 1600);
+  btn.textContent = ok ? '已复制' : '请手动复制';
+  setTimeout(() => { btn.textContent = '复制'; }, 1600);
 });
 </script>
 </body>
