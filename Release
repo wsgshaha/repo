@@ -6,16 +6,16 @@ Codename: ios
 Architectures: iphoneos-arm64
 Components: main
 Description: Tweaks for rootless jailbreaks
-Date: Sat, 02 Jan 2027 10:40:59 +0000
+Date: Sat, 02 Jan 2027 11:46:04 +0000
 MD5Sum:
- ed50cc5a77d41ffb6fe207b89acb4c8a             9159 Packages
- 193350e8ed8d13bd105de48061f02a71             2035 Packages.gz
- 83593ccffc3cb0609e95b5bb52212d87             2335 Packages.bz2
+ a968e680a6873da391a065576e345d67             8340 Packages
+ 4fff83fe2ed76ffb2fc3bc4f530d27b2             1955 Packages.gz
+ c78cdc5ac9e2747c4711f4d15aa3ff28             2246 Packages.bz2
 SHA1:
- 7342cfd9f130fed0cbc00ad972ea9a461c918f07             9159 Packages
- cae1c86bc35c1d74a0b536c201af79707a192a88             2035 Packages.gz
- f41d7e5d2ae72001ab1ea388957bc2c9be8322e1             2335 Packages.bz2
+ 27fe6c208455516143cff54b893d967d4500b65d             8340 Packages
+ c0f8e66c7a14076e5a6edfc059d5acbf9edaa2ba             1955 Packages.gz
+ f2d1c2b2da49039980482d2fca41dc2a9e8e85a7             2246 Packages.bz2
 SHA256:
- 6bbc59a08de4112f1e7c479ace76ff80344485d583670095dfea9543909e30a4             9159 Packages
- 261814a54a19ff149440df19d9e383e0bedba5d086e55ed53f930de9161efb22             2035 Packages.gz
- 18ac5a538d2a66370ee00fab32ec5c85194db3a99aa766994998c09a2882f6a1             2335 Packages.bz2
+ 0466e73c28622f914463f266cb2e1aafc82aa8da4aba0aeb638a6b726da91390             8340 Packages
+ 76bc8b0685992dbf62dbece98f2d6c97e6bc02e2563ea0f906e0ed9237b40f16             1955 Packages.gz
+ b20baa0e0aeaedd826236107ae001f69d562a46807772c6a24b4d7979a201540             2246 Packages.bz2

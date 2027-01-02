@@ -12,16 +12,13 @@ Size: 42328
 MD5sum: 3be31b8106fc5bc5a897c9ae80a68a91
 SHA1: b36eba17f373abb530fbf7303fc6fec0b362a5f1
 SHA256: e047542c82c860476a8ed0c3a8af9959be5cffb72fd688ea24e07d8f07f09e1d
-Description: ### 插件功能说明
- Custom HomeBar width, height, color, and opacity
- ### 版本详细说明
- - 当前版本：1.4.3
+Description: Custom HomeBar width, height, color, and opacity
+ - 版本：1.4.3
  - 更新时间：2027-01-02
  - 开发人员：wsgshaha
  - 系统兼容：iOS16.0+ rootless
- - 插件大小：41.3 KB
- - 支持语言：简体中文
- ### 更新日志
+ - 大小：41.3 KB
+ **更新日志**
  **1.4.3**
  - 解决了一些已知问题
 Icon: https://wsgshaha.github.io/repo/icons/com.wsgshaha.homebarcustom.png?v=3
@@ -41,16 +38,13 @@ Size: 39532
 MD5sum: 9330525cfad93b1734adec998a57b7fe
 SHA1: c4fbcea0176c2c62ca5004a1cffea2f560cdc80f
 SHA256: 572fef8160dde05bb05499d5641e997758434103f975e83cd999d64bfc975824
-Description: ### 插件功能说明
- Custom HomeBar width, height, color, and opacity
- ### 版本详细说明
- - 当前版本：1.4.2
+Description: Custom HomeBar width, height, color, and opacity
+ - 版本：1.4.2
  - 更新时间：2027-01-02
  - 开发人员：wsgshaha
  - 系统兼容：iOS16.0+ rootless
- - 插件大小：38.6 KB
- - 支持语言：简体中文
- ### 更新日志
+ - 大小：38.6 KB
+ **更新日志**
  **1.4.2**
  - 解决了一些已知问题
 Icon: https://wsgshaha.github.io/repo/icons/com.wsgshaha.homebarcustom.png?v=3
@@ -70,16 +64,13 @@ Size: 38976
 MD5sum: 9c62cbd1e70b7da945d3fd5be3a5eb4e
 SHA1: 0cde47f4f27debfe301c65f0f9bd3ecce70340ae
 SHA256: b01fe604a343eed936d0f6d54330f9b00c3b8818ad23e9740c3b7c5fc72a8ad3
-Description: ### 插件功能说明
- Custom HomeBar width, height, color, and opacity
- ### 版本详细说明
- - 当前版本：1.4.0
+Description: Custom HomeBar width, height, color, and opacity
+ - 版本：1.4.0
  - 更新时间：2027-01-02
  - 开发人员：wsgshaha
  - 系统兼容：iOS16.0+ rootless
- - 插件大小：38.1 KB
- - 支持语言：简体中文
- ### 更新日志
+ - 大小：38.1 KB
+ **更新日志**
  **1.4.0**
  - 解决了一些已知问题
 Icon: https://wsgshaha.github.io/repo/icons/com.wsgshaha.homebarcustom.png?v=3
@@ -99,17 +90,14 @@ Size: 274912
 MD5sum: 6a7cfc82d32e3c6ceaf3538225e31974
 SHA1: 0219c8ae79ef1b5dc28d8f0065a83b3f034b4b2a
 SHA256: d03a0566236ddf4ed92224ae06d8a0c7a7bdd102513b091acec7ef9d457d4172
-Description: ### 插件功能说明
- 一款强大的屏蔽越狱检测工具
+Description: 一款强大的屏蔽越狱检测工具
  本插件仅供学习之用，安装后请于24小时内删除，一切法律责任与本插件和作者无关
- ### 版本详细说明
- - 当前版本：2.0.14
+ - 版本：2.0.14
  - 更新时间：2027-01-02
  - 开发人员：wsgshaha
  - 系统兼容：iOS15.0+ rootless
- - 插件大小：268.5 KB
- - 支持语言：简体中文
- ### 更新日志
+ - 大小：268.5 KB
+ **更新日志**
  **2.0.14**
  - 提升越狱检测屏蔽稳定性
 Icon: https://wsgshaha.github.io/repo/icons/com.wsgshaha.Penicillin.png?v=3
@@ -130,17 +118,14 @@ Size: 256096
 MD5sum: 2df1811332719048bb4c36df1db289b3
 SHA1: dc955096663017b74d0eb519941ae45180224e6a
 SHA256: 756b3555189e5254f41a506d672c8d702e4e338a88f0c3f3be2a7059a8551ca0
-Description: ### 插件功能说明
- 一款强大的屏蔽越狱检测工具
+Description: 一款强大的屏蔽越狱检测工具
  本插件仅供学习之用，安装后请于24小时内删除，一切法律责任与本插件和作者无关
- ### 版本详细说明
- - 当前版本：2.0.13a
+ - 版本：2.0.13a
  - 更新时间：2027-01-02
  - 开发人员：wsgshaha
  - 系统兼容：iOS16.0+ rootless
- - 插件大小：250.1 KB
- - 支持语言：简体中文
- ### 更新日志
+ - 大小：250.1 KB
+ **更新日志**
  **2.0.13a**
  - 提升越狱检测屏蔽稳定性
 Icon: https://wsgshaha.github.io/repo/icons/com.wsgshaha.Penicillin.png?v=3
@@ -161,17 +146,14 @@ Size: 256104
 MD5sum: ec849ebcde0476c30fa826ed06c291a3
 SHA1: 99c201edc8dc367841a96d216805c655fc680618
 SHA256: fec8c839199905d5d1f798f091f471fc41c6f48222f4b7fc991437b0dd388869
-Description: ### 插件功能说明
- 一款强大的屏蔽越狱检测工具
+Description: 一款强大的屏蔽越狱检测工具
  本插件仅供学习之用，安装后请于24小时内删除，一切法律责任与本插件和作者无关
- ### 版本详细说明
- - 当前版本：2.0.13
+ - 版本：2.0.13
  - 更新时间：2027-01-02
  - 开发人员：wsgshaha
  - 系统兼容：iOS16.0+ rootless
- - 插件大小：250.1 KB
- - 支持语言：简体中文
- ### 更新日志
+ - 大小：250.1 KB
+ **更新日志**
  **2.0.13**
  - 提升越狱检测屏蔽稳定性
 Icon: https://wsgshaha.github.io/repo/icons/com.wsgshaha.Penicillin.png?v=3
@@ -192,17 +174,14 @@ Size: 249016
 MD5sum: 48ae3040ef63c52dc7c605919785553b
 SHA1: 1757adb9807731416b9ab09b6719d0e40d60db0c
 SHA256: 4b90d5cb82126a3da04030b0a62542573fb63466986d17267beea8fff45f9ea1
-Description: ### 插件功能说明
- 一款强大的屏蔽越狱检测工具
+Description: 一款强大的屏蔽越狱检测工具
  本插件仅供学习之用，请于24小时内卸载，一切法律责任与本插件和作者无关
- ### 版本详细说明
- - 当前版本：2.0.11
+ - 版本：2.0.11
  - 更新时间：2027-01-02
  - 开发人员：wsgshaha
  - 系统兼容：iOS16.0+ rootless
- - 插件大小：243.2 KB
- - 支持语言：简体中文
- ### 更新日志
+ - 大小：243.2 KB
+ **更新日志**
  **2.0.11**
  - 提升越狱检测屏蔽稳定性
 Icon: https://wsgshaha.github.io/repo/icons/com.wsgshaha.Penicillin.png?v=3
@@ -223,16 +202,13 @@ Size: 66692
 MD5sum: 9c3284be927123429226e8243f8a3843
 SHA1: 812508181798b01fdb2914515001069c7f9b15cc
 SHA256: c78e9e84329ce262d54fbd50c3ec68d5c8720476b20121316f8b6b7ecb5ca7d9
-Description: ### 插件功能说明
- 给系统原生相机添加水印信息功能
- ### 版本详细说明
- - 当前版本：2.9.0
+Description: 给系统原生相机添加水印信息功能
+ - 版本：2.9.0
  - 更新时间：2026-12-07
  - 开发人员：wsgshaha
  - 系统兼容：iOS16.0+ rootless
- - 插件大小：65.1 KB
- - 支持语言：简体中文
- ### 更新日志
+ - 大小：65.1 KB
+ **更新日志**
  **2.9.0**
  - 优化水印功能，修复已知问题
 Icon: https://wsgshaha.github.io/repo/icons/com.wsgshaha.snapmark.png?v=3
@@ -252,16 +228,13 @@ Size: 63624
 MD5sum: 9b98bacab6906e1422ddf95ddc7e55c9
 SHA1: 091e6b7a4cd7572fe032c63891f4530f34db9aea
 SHA256: 953b44775d616a034804f34423ff615273d16d45289a153a58a91dce9901da65
-Description: ### 插件功能说明
- 给原生相机添加水印信息
- ### 版本详细说明
- - 当前版本：2.8.0
+Description: 给原生相机添加水印信息
+ - 版本：2.8.0
  - 更新时间：2026-12-07
  - 开发人员：wsgshaha
  - 系统兼容：iOS16.0+ rootless
- - 插件大小：62.1 KB
- - 支持语言：简体中文
- ### 更新日志
+ - 大小：62.1 KB
+ **更新日志**
  **2.8.0**
  - 优化水印功能，修复已知问题
 Icon: https://wsgshaha.github.io/repo/icons/com.wsgshaha.snapmark.png?v=3

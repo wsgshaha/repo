@@ -203,31 +203,30 @@ def rich_description(fields, meta):
     # 原始多行描述的换行同样要变成续行（\n → \n ），否则 apt 会丢弃第二行。
     # 不放空行：空续行会被解析器 strip 成空行从而提前结束段落；用列表项保证每项
     # 独立成行（Down 会合并连续文本行，rstrip 会吃掉行尾硬换行）。
+    # 结构：描述段落 → 关键信息列表 → 更新日志，与 depiction 的 Details/Changelog 同序。
     desc = fields.get("Description", "").replace("\n ", "\n").strip().replace("\n", "\n ")
-    return "\n ".join(["### 插件功能说明", desc, "### 版本详细说明",
-                       f"- 当前版本：{meta['version']}", f"- 更新时间：{meta['date']}",
+    return "\n ".join([desc, f"- 版本：{meta['version']}", f"- 更新时间：{meta['date']}",
                        f"- 开发人员：{meta['author']}", f"- 系统兼容：{meta['ios']}",
-                       f"- 插件大小：{meta['size_kb']}", "- 支持语言：简体中文",
-                       "### 更新日志", f"**{meta['version']}**", f"- {meta['note']}"])
+                       f"- 大小：{meta['size_kb']}", "**更新日志**",
+                       f"**{meta['version']}**", f"- {meta['note']}"])
 
 
 def build_depiction(desc, meta):
     """Sileo native depiction JSON（Details + Changelog 两个 tab）。"""
-    # 分区标题（### 18pt bold）是全页唯一加粗层；标题与正文 useSpacing=True 各留 13pt。
-    # 字段标题用 SubheaderView 不加粗（灰色 14pt 常规，useBottomMargin:False 高 40pt）；
-    # 值 markdown 16pt 左对齐、useMargins=True，每格 40+约20=60pt，三行节奏一致。
-    # 不放 headerImage：87x87 小方图拉成 200pt 横幅会糊；源名称行由 footer 单独渲染。
+    # Details：简短描述正文 → 分隔线 → 关键信息（版本/更新时间/开发人员/大小 两列，
+    # 系统兼容独占一行）。字段标题用 SubheaderView（灰色 14pt 常规，useBottomMargin:False
+    # 高 40pt）；值 markdown 16pt 左对齐、useMargins=True。不放 headerImage：87x87 小方图
+    # 拉成 200pt 横幅会糊；顶部用 Sileo 默认（源名称行由 footer 的 sourceRepo 渲染）。
     md = lambda s, sp=True: {"class": "DepictionMarkdownView", "markdown": s, "useSpacing": sp}
     sub = lambda t: {"class": "DepictionSubheaderView", "title": t, "useBottomMargin": False}
     cell = lambda title, val: {"class": "DepictionStackView", "views": [sub(title), dict(md(val, False), useMargins=True)]}
     row = lambda l, r: {"class": "DepictionStackView", "orientation": "landscape", "views": [cell(*l), cell(*r)]}
     return {"class": "DepictionTabView", "tabs": [
         {"class": "DepictionStackView", "tabname": "Details", "views": [
-            md("### 插件功能说明 (Description)"), md(desc), {"class": "DepictionSeparatorView"},
-            md("### 版本详细说明 (Details)"),
-            row(("当前版本 (Version)", meta["version"]), ("更新时间 (Updated)", meta["date"])),
-            row(("开发人员 (Developer)", meta["author"]), ("系统兼容 (iOS Version)", meta["ios"])),
-            row(("插件大小 (Tweak size)", meta["size_kb"]), ("支持语言 (Language)", "简体中文"))]},
+            md(desc), {"class": "DepictionSeparatorView"},
+            row(("版本", meta["version"]), ("更新时间", meta["date"])),
+            row(("开发人员", meta["author"]), ("大小", meta["size_kb"])),
+            cell("系统兼容", meta["ios"])]},
         {"class": "DepictionStackView", "tabname": "Changelog", "views": [
             md(f"**{meta['version']}**\n- {meta['note']}")]}]}
 

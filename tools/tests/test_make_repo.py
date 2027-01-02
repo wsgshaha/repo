@@ -427,9 +427,13 @@ class ControlRoundTripPropertyTest(unittest.TestCase):
         for line in stanza.split("\n")[1:]:
             self.assertTrue(line.startswith(" ") and line.strip(), repr(line))
         parsed = mr.parse_control(stanza)[0]["Description"]
-        self.assertIn("\n 第一行", parsed)
-        self.assertIn("\n 第二行", parsed)
-        self.assertIn("\n 第三行", parsed)
+        self.assertTrue(parsed.startswith("第一行\n 第二行\n 第三行\n - 版本：1.0"), repr(parsed))
+        # 结构与 depiction 同序：描述段落 → 关键信息列表 → 更新日志；不再使用 ### 大标题
+        self.assertNotIn("###", parsed)
+        order = [parsed.index(m) for m in ("- 版本：1.0", "- 更新时间：2027-01-02", "- 开发人员：t",
+                                            "- 系统兼容：iOS16.0+ rootless", "- 大小：1.0 KB",
+                                            "**更新日志**", "**1.0**", "- n")]
+        self.assertEqual(order, sorted(order))
 
     def test_parse_control_ignores_blank_and_garbage(self):
         text = "\n\nPackage: a\nVersion: 1\n\n\nnot a field\nDescription: d\n cont\n"
