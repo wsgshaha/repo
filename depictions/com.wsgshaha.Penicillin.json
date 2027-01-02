@@ -37,7 +37,7 @@
                                 },
                                 {
                                     "class": "DepictionMarkdownView",
-                                    "markdown": "2.0.13",
+                                    "markdown": "2.0.14",
                                     "useSpacing": false,
                                     "useMargins": true
                                 }
@@ -53,7 +53,7 @@
                                 },
                                 {
                                     "class": "DepictionMarkdownView",
-                                    "markdown": "2026-12-04",
+                                    "markdown": "2027-01-02",
                                     "useSpacing": false,
                                     "useMargins": true
                                 }
@@ -113,7 +113,7 @@
                                 },
                                 {
                                     "class": "DepictionMarkdownView",
-                                    "markdown": "250.1 KB",
+                                    "markdown": "268.5 KB",
                                     "useSpacing": false,
                                     "useMargins": true
                                 }
@@ -145,7 +145,7 @@
             "views": [
                 {
                     "class": "DepictionMarkdownView",
-                    "markdown": "**2.0.13**\n- 提升越狱检测屏蔽稳定性",
+                    "markdown": "**2.0.14**\n- 提升越狱检测屏蔽稳定性",
                     "useSpacing": true
                 }
             ]

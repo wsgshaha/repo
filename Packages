@@ -1,4 +1,33 @@
 Package: com.wsgshaha.homebarcustom
+Version: 1.4.3
+Architecture: iphoneos-arm64
+Priority: optional
+Section: Tweaks
+Depends: mobilesubstrate, preferenceloader, firmware (>= 16.0)
+Maintainer: wsgshaha
+Author: wsgshaha
+Name: HomeBarCustom
+Filename: ./debs/HomeBarCustom-arm64e-1.4.3.deb
+Size: 42328
+MD5sum: 3be31b8106fc5bc5a897c9ae80a68a91
+SHA1: b36eba17f373abb530fbf7303fc6fec0b362a5f1
+SHA256: e047542c82c860476a8ed0c3a8af9959be5cffb72fd688ea24e07d8f07f09e1d
+Description: ### 插件功能说明
+ Custom HomeBar width, height, color, and opacity
+ ### 版本详细说明
+ - 当前版本：1.4.3
+ - 更新时间：2027-01-02
+ - 开发人员：wsgshaha
+ - 系统兼容：iOS16+ rootless
+ - 插件大小：41.3 KB
+ - 支持语言：简体中文
+ ### 更新日志
+ **1.4.3**
+ - 解决了一些已知问题
+Icon: https://wsgshaha.github.io/repo/icons/com.wsgshaha.homebarcustom.png?v=3
+SileoDepiction: https://wsgshaha.github.io/repo/depictions/com.wsgshaha.homebarcustom.json
+
+Package: com.wsgshaha.homebarcustom
 Version: 1.4.2
 Architecture: iphoneos-arm64
 Priority: optional
@@ -16,7 +45,7 @@ Description: ### 插件功能说明
  Custom HomeBar width, height, color, and opacity
  ### 版本详细说明
  - 当前版本：1.4.2
- - 更新时间：-
+ - 更新时间：2027-01-02
  - 开发人员：wsgshaha
  - 系统兼容：iOS16+ rootless
  - 插件大小：38.6 KB
@@ -24,7 +53,7 @@ Description: ### 插件功能说明
  ### 更新日志
  **1.4.2**
  - 解决了一些已知问题
-Icon: https://wsgshaha.github.io/repo/icons/com.wsgshaha.homebarcustom.png?v=2
+Icon: https://wsgshaha.github.io/repo/icons/com.wsgshaha.homebarcustom.png?v=3
 SileoDepiction: https://wsgshaha.github.io/repo/depictions/com.wsgshaha.homebarcustom.json
 
 Package: com.wsgshaha.homebarcustom
@@ -45,7 +74,7 @@ Description: ### 插件功能说明
  Custom HomeBar width, height, color, and opacity
  ### 版本详细说明
  - 当前版本：1.4.0
- - 更新时间：-
+ - 更新时间：2027-01-02
  - 开发人员：wsgshaha
  - 系统兼容：iOS16+ rootless
  - 插件大小：38.1 KB
@@ -53,8 +82,70 @@ Description: ### 插件功能说明
  ### 更新日志
  **1.4.0**
  - 解决了一些已知问题
-Icon: https://wsgshaha.github.io/repo/icons/com.wsgshaha.homebarcustom.png?v=2
+Icon: https://wsgshaha.github.io/repo/icons/com.wsgshaha.homebarcustom.png?v=3
 SileoDepiction: https://wsgshaha.github.io/repo/depictions/com.wsgshaha.homebarcustom.json
+
+Package: com.wsgshaha.Penicillin
+Version: 2.0.14
+Architecture: iphoneos-arm64
+Priority: optional
+Section: Tweaks
+Depends: mobilesubstrate, preferenceloader, firmware (>= 15.0)
+Maintainer: wsgshaha
+Author: wsgshaha
+Name: Penicillin
+Filename: ./debs/Penicillin-2.0.14.deb
+Size: 274912
+MD5sum: 6a7cfc82d32e3c6ceaf3538225e31974
+SHA1: 0219c8ae79ef1b5dc28d8f0065a83b3f034b4b2a
+SHA256: d03a0566236ddf4ed92224ae06d8a0c7a7bdd102513b091acec7ef9d457d4172
+Description: ### 插件功能说明
+ 一款强大的屏蔽越狱检测工具
+本插件仅供学习之用，安装后请于24小时内删除，一切法律责任与本插件和作者无关
+ ### 版本详细说明
+ - 当前版本：2.0.14
+ - 更新时间：2027-01-02
+ - 开发人员：wsgshaha
+ - 系统兼容：iOS16+ rootless
+ - 插件大小：268.5 KB
+ - 支持语言：简体中文
+ ### 更新日志
+ **2.0.14**
+ - 提升越狱检测屏蔽稳定性
+Icon: https://wsgshaha.github.io/repo/icons/com.wsgshaha.Penicillin.png?v=3
+Compatible-With: rootless
+SileoDepiction: https://wsgshaha.github.io/repo/depictions/com.wsgshaha.Penicillin.json
+
+Package: com.wsgshaha.Penicillin
+Version: 2.0.13a
+Architecture: iphoneos-arm64
+Priority: optional
+Section: Tweaks
+Depends: mobilesubstrate, preferenceloader, firmware (>= 16.0)
+Maintainer: wsgshaha
+Author: wsgshaha
+Name: Penicillin
+Filename: ./debs/Penicillin-2.0.13a.deb
+Size: 256096
+MD5sum: 2df1811332719048bb4c36df1db289b3
+SHA1: dc955096663017b74d0eb519941ae45180224e6a
+SHA256: 756b3555189e5254f41a506d672c8d702e4e338a88f0c3f3be2a7059a8551ca0
+Description: ### 插件功能说明
+ 一款强大的屏蔽越狱检测工具
+本插件仅供学习之用，安装后请于24小时内删除，一切法律责任与本插件和作者无关
+ ### 版本详细说明
+ - 当前版本：2.0.13a
+ - 更新时间：2027-01-02
+ - 开发人员：wsgshaha
+ - 系统兼容：iOS16+ rootless
+ - 插件大小：250.1 KB
+ - 支持语言：简体中文
+ ### 更新日志
+ **2.0.13a**
+ - 提升越狱检测屏蔽稳定性
+Icon: https://wsgshaha.github.io/repo/icons/com.wsgshaha.Penicillin.png?v=3
+Compatible-With: rootless
+SileoDepiction: https://wsgshaha.github.io/repo/depictions/com.wsgshaha.Penicillin.json
 
 Package: com.wsgshaha.Penicillin
 Version: 2.0.13
@@ -75,7 +166,7 @@ Description: ### 插件功能说明
 本插件仅供学习之用，安装后请于24小时内删除，一切法律责任与本插件和作者无关
  ### 版本详细说明
  - 当前版本：2.0.13
- - 更新时间：2026-12-04
+ - 更新时间：2027-01-02
  - 开发人员：wsgshaha
  - 系统兼容：iOS16+ rootless
  - 插件大小：250.1 KB
@@ -83,7 +174,7 @@ Description: ### 插件功能说明
  ### 更新日志
  **2.0.13**
  - 提升越狱检测屏蔽稳定性
-Icon: https://wsgshaha.github.io/repo/icons/com.wsgshaha.Penicillin.png?v=2
+Icon: https://wsgshaha.github.io/repo/icons/com.wsgshaha.Penicillin.png?v=3
 Compatible-With: rootless
 SileoDepiction: https://wsgshaha.github.io/repo/depictions/com.wsgshaha.Penicillin.json
 
@@ -106,7 +197,7 @@ Description: ### 插件功能说明
 本插件仅供学习之用，请于24小时内卸载，一切法律责任与本插件和作者无关
  ### 版本详细说明
  - 当前版本：2.0.11
- - 更新时间：2026-12-04
+ - 更新时间：2027-01-02
  - 开发人员：wsgshaha
  - 系统兼容：iOS16+ rootless
  - 插件大小：243.2 KB
@@ -114,7 +205,7 @@ Description: ### 插件功能说明
  ### 更新日志
  **2.0.11**
  - 提升越狱检测屏蔽稳定性
-Icon: https://wsgshaha.github.io/repo/icons/com.wsgshaha.Penicillin.png?v=2
+Icon: https://wsgshaha.github.io/repo/icons/com.wsgshaha.Penicillin.png?v=3
 Compatible-With: rootless
 SileoDepiction: https://wsgshaha.github.io/repo/depictions/com.wsgshaha.Penicillin.json
 
@@ -144,7 +235,7 @@ Description: ### 插件功能说明
  ### 更新日志
  **2.9.0**
  - 优化水印功能，修复已知问题
-Icon: https://wsgshaha.github.io/repo/icons/com.wsgshaha.snapmark.png?v=2
+Icon: https://wsgshaha.github.io/repo/icons/com.wsgshaha.snapmark.png?v=3
 SileoDepiction: https://wsgshaha.github.io/repo/depictions/com.wsgshaha.snapmark.json
 
 Package: com.wsgshaha.snapmark
@@ -173,5 +264,5 @@ Description: ### 插件功能说明
  ### 更新日志
  **2.8.0**
  - 优化水印功能，修复已知问题
-Icon: https://wsgshaha.github.io/repo/icons/com.wsgshaha.snapmark.png?v=2
+Icon: https://wsgshaha.github.io/repo/icons/com.wsgshaha.snapmark.png?v=3
 SileoDepiction: https://wsgshaha.github.io/repo/depictions/com.wsgshaha.snapmark.json

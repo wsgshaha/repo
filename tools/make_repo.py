@@ -251,17 +251,20 @@ def main():
         fields["SHA1"] = sha1
         fields["SHA256"] = sha256
         fields.setdefault("Priority", "optional")
-        # 抽 deb 内图标到 icons/<包名>.png，Sileo 列表与详情页顶部会显示。
+        # 图标：icons/<包名>.png 已存在则保留（允许手动替换），缺失时才从 deb 的
+        # data.tar 提取。Sileo 列表与详情页顶部会显示。
         # 必须写绝对 URL：Sileo 的 package.icon = URL(string: dictionary["icon"])，
         # 相对路径 URL(string:) 返回 nil → 显示默认扳手图标。
-        icon = extract_icon(path)
-        if icon:
-            with open(os.path.join(icons_dir, f"{fields['Package']}.png"), "wb") as fp:
-                fp.write(icon)
-            # ?v=2 用于打破 Sileo 对旧包「无图标」状态的缓存：
-            # 早期 Icon 写相对路径时 URL(string:) 返回 nil，Sileo 记住了默认扳手。
-            # 换一个 URL 字符串可强制它重新下载图标。
-            fields["Icon"] = f"{cfg.get('origin', '').rstrip('/')}/icons/{fields['Package']}.png?v=2"
+        icon_path = os.path.join(icons_dir, f"{fields['Package']}.png")
+        if not os.path.exists(icon_path):
+            icon = extract_icon(path)
+            if icon:
+                with open(icon_path, "wb") as fp:
+                    fp.write(icon)
+        if os.path.exists(icon_path):
+            # ?v=3 用于打破 Sileo 的图标缓存：手动替换图标后换一个 URL 字符串
+            # 才能强制它重新下载（早期 ?v=2 用于破「无图标→默认扳手」的缓存）。
+            fields["Icon"] = f"{cfg.get('origin', '').rstrip('/')}/icons/{fields['Package']}.png?v=3"
         entries.append(fields)
 
     if errors:

@@ -1,0 +1,21 @@
+Origin: wsgshaha Repo
+Label: wsgshaha Repo
+Suite: stable
+Version: 1.0
+Codename: ios
+Architectures: iphoneos-arm64
+Components: main
+Description: Tweaks for rootless jailbreaks
+Date: Sat, 02 Jan 2027 10:22:58 +0000
+MD5Sum:
+ c14b1599bd34b2e38cc1aeb866dab3be             9137 Packages
+ 862e2eda6f7144e6ae40e674316fd95f             2030 Packages.gz
+ 9bfc16f0b7a360074bf157f76bf0f830             2350 Packages.bz2
+SHA1:
+ a332aeacc3e77439c7478b7b2455fcd6049e79f2             9137 Packages
+ 6cefd671a7b4272fa05f3edb49359e3aadbb2fcc             2030 Packages.gz
+ 2b0953e81e7d01acc405f07db5d7d43bf5c66a69             2350 Packages.bz2
+SHA256:
+ 60545db0e393f03f016ee2b0bd9e5102f9d7df3b7f053abdaa26c173b8aa8eb4             9137 Packages
+ 21bc64cca684560c4a6cc91852e62debb69c4903747840fd8eee7393f2a58804             2030 Packages.gz
+ 35597ec7e75c0de3d5553bed00e6307cad6fedf14f5751d5a21342bd6941856e             2350 Packages.bz2
