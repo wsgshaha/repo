@@ -28,6 +28,9 @@ jobs:
         with:
           python-version: "3.x"
 
+      - name: Run tests
+        run: python3 -m unittest discover -s tools/tests -v
+
       - name: Generate Packages / Release
         run: python3 tools/make_repo.py
 
@@ -42,3 +45,6 @@ jobs:
             git commit -m "chore(repo): 重建索引 [skip ci]"
             git push
           fi
+
+      - name: Verify index
+        run: python3 tools/make_repo.py --check
